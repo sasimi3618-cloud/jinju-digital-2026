@@ -61,13 +61,13 @@
   .logos .sep { width: 1px; height: 16px; background: #CBD5E1; }
   .mast-date { font-size: 13px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
 
-  /* Hero (Rock-Solid Full-Bleed Editorial Poster, 100svh, Chokseokru + Deep Navy Grid) */
+  /* Hero (Fixed Pixel Height — Immune to KakaoTalk Toolbar Resize/Zoom) */
   .hero {
     position: relative;
-    min-height: 100vh; min-height: 100svh;
+    height: 680px;
     overflow: hidden; background: #06132B; color: #FFFFFF;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px;
+    padding: 24px var(--pad) 22px;
     box-sizing: border-box;
     contain: layout paint;
   }
@@ -1117,10 +1117,7 @@
   }
 
   var heroStage = document.getElementById('heroStage');
-  if (heroStage && heroStage.offsetHeight > 0) {
-    heroStage.style.height = heroStage.offsetHeight + 'px';
-  }
-  var heroH = heroStage ? heroStage.offsetHeight : 760;
+  var heroH = heroStage ? heroStage.offsetHeight : 680;
   var waveRunning = true;
   var waveRafId = 0;
 
@@ -1135,7 +1132,6 @@
       waveCv.height = Math.max(1, rect.height * wdpr);
     }
     resizeWave();
-    window.addEventListener('resize', resizeWave);
 
     // 1. Electronic Waves (Concentric digital ripple rings expanding from tablet screen)
     var ripples = [
