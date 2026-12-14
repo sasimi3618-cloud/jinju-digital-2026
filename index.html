@@ -60,40 +60,45 @@
   .logos .sep { width: 1px; height: 11px; background: #CBD5E1; }
   .mast-date { font-size: 12px; font-weight: 700; color: var(--navy); letter-spacing: 0; }
 
-  /* Hero */
+  /* Hero (Warm Beige Editorial Magazine Cover) */
   .hero {
-    position: relative; min-height: 500px; height: 68vh; max-height: 580px;
-    overflow: hidden; background: #06132B; color: #fff;
+    position: relative; min-height: 540px; height: 72vh; max-height: 620px;
+    overflow: hidden; background: #F3ECE2; color: #1E293B;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 28px var(--pad) 26px;
+    padding: 28px var(--pad) 24px;
   }
   .hero-bg {
     position: absolute; inset: -6% 0;
-    background: url("assets/hero-chokseokru.jpg") 62% 58% / cover no-repeat;
+    background: url("assets/hero-owner-beige.jpg") center 24% / cover no-repeat;
     will-change: transform;
   }
   .hero-grad {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(6,19,43,.90) 0%, rgba(6,19,43,.56) 44%, rgba(6,19,43,.22) 70%, rgba(6,19,43,.93) 100%);
+    background: linear-gradient(180deg,
+      rgba(247,242,235,.88) 0%,
+      rgba(247,242,235,.42) 26%,
+      rgba(247,242,235,0) 44%,
+      rgba(32,24,18,0) 58%,
+      rgba(26,20,14,.84) 100%);
   }
   .hero-top, .hero-bottom { position: relative; z-index: 2; }
   .hero-kicker {
-    font-size: 13.5px; font-weight: 700; color: #CBD5E1; margin-bottom: 10px;
-    padding-left: 10px; border-left: 3px solid var(--cyan);
+    font-size: 13px; font-weight: 800; color: #5C4B3B; margin-bottom: 8px;
+    padding-left: 10px; border-left: 3px solid #9A7B56; letter-spacing: -0.02em;
   }
-  .hero h1 { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.08; letter-spacing: -.04em; }
-  .hero h1 .yr { display: block; color: var(--cyan); font-size: 32px; font-weight: 800; margin-bottom: 2px; }
+  .hero h1 { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.08; letter-spacing: -.04em; color: #1F1914; }
+  .hero h1 .yr { display: block; color: #8C6D46; font-size: 30px; font-weight: 800; margin-bottom: 2px; letter-spacing: -0.02em; }
   .hero-quote {
-    margin: 0 0 14px; font-size: 14px; color: #E2E8F0; line-height: 1.5;
-    padding-left: 10px; border-left: 2px solid var(--cyan);
+    margin: 0 0 12px; font-size: 13.5px; color: #F5EFE6; line-height: 1.5; font-weight: 500;
+    padding-left: 10px; border-left: 2px solid #D4B895; letter-spacing: -0.02em;
   }
   .hero-meta {
-    border-top: 1px solid rgba(255,255,255,.22); padding-top: 12px;
-    display: flex; flex-direction: column; gap: 6px; font-size: 13.5px;
+    border-top: 1px solid rgba(255,255,255,.26); padding-top: 11px;
+    display: flex; flex-direction: column; gap: 5px; font-size: 13px;
   }
   .hero-meta div { display: flex; justify-content: space-between; gap: 12px; }
-  .hero-meta small { color: #7DD3FC; font-weight: 700; flex: 0 0 auto; }
-  .hero-meta strong { color: #fff; font-weight: 600; text-align: right; }
+  .hero-meta small { color: #E2C9A6; font-weight: 700; flex: 0 0 auto; }
+  .hero-meta strong { color: #FFFFFF; font-weight: 600; text-align: right; }
 
   /* Sticky Nav + Font Toggle */
   .scroll-prog { position: sticky; top: 0; z-index: 35; height: 2px; width: 100%; background: var(--hair); }
