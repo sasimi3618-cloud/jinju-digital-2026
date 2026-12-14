@@ -101,13 +101,7 @@
   .hero-bg {
     position: absolute; inset: 0;
     background: url("assets/hero-fresh-hd.jpg") center 36% / cover no-repeat;
-    will-change: transform;
     transform: translateZ(0);
-    animation: heroZoomIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  @keyframes heroZoomIn {
-    0% { transform: scale(1.06) translateZ(0); }
-    100% { transform: scale(1) translateZ(0); }
   }
   .hero-tablet-glow {
     position: absolute; left: 8%; bottom: 24%; width: 84%; height: 28%;
@@ -130,7 +124,12 @@
       rgba(6,19,43,1) 100%);
     pointer-events: none;
   }
-  .hero-top, .hero-bottom { position: relative; z-index: 2; }
+  .hero-top {
+    position: relative; z-index: 2;
+    transition: transform .05s linear, opacity .05s linear;
+    will-change: transform, opacity;
+  }
+  .hero-bottom { position: relative; z-index: 2; }
   @keyframes riseFade {
     0% { opacity: 0; transform: translate3d(0, 18px, 0); }
     100% { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -580,11 +579,11 @@
 <div class="wrap">
   <header class="hero" id="heroStage">
     <div class="hero-bg" id="heroBg"></div>
-    <div class="hero-tablet-glow" aria-hidden="true">
+    <div class="hero-tablet-glow" aria-hidden="true" id="heroGlow">
       <canvas id="waveCanvas"></canvas>
     </div>
     <div class="hero-grad"></div>
-    <div class="hero-top">
+    <div class="hero-top" id="heroTop">
       <div class="hero-rule-top"></div>
       <div class="hero-kicker">진주형 소상공인 디지털 전환 지원사업</div>
       <h1>
@@ -1334,9 +1333,11 @@
     requestAnimationFrame(animateWaves);
   }
 
-  // Scroll Progress, Nav Sync, Clean 60fps Subtle Parallax + Ambient Orbs Drift
+  // Scroll Progress, Nav Sync, Error-Free Text vs Background Separation (Zero Zoom/Scale)
   var scrollBar = document.getElementById('scrollBar');
   var heroBg = document.getElementById('heroBg');
+  var heroTop = document.getElementById('heroTop');
+  var heroGlow = document.getElementById('heroGlow');
   var ambO1 = document.getElementById('ambO1');
   var ambO2 = document.getElementById('ambO2');
   var ambO3 = document.getElementById('ambO3');
@@ -1350,8 +1351,25 @@
     var maxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var ratio = Math.min(1, y / maxH);
     if (scrollBar) scrollBar.style.width = (ratio * 100) + '%';
-    if (heroBg && y < 900) {
-      heroBg.style.transform = 'translate3d(0, ' + (y * 0.18).toFixed(1) + 'px, 0)';
+
+    // Hero: Clean, Glitch-Free Text vs Background Parallax (Zero Scale/Zoom)
+    if (y < 850) {
+      if (heroBg) {
+        heroBg.style.transform = 'translate3d(0, ' + (y * 0.22).toFixed(1) + 'px, 0)';
+      }
+      if (heroTop) {
+        var fadeAlpha = Math.max(0, 1 - (y / 380));
+        var textShift = (y * 0.45).toFixed(1);
+        heroTop.style.transform = 'translate3d(0, -' + textShift + 'px, 0)';
+        heroTop.style.opacity = fadeAlpha.toFixed(2);
+      }
+      if (heroGlow) {
+        var glowAlpha = Math.max(0, 1 - (y / 320));
+        heroGlow.style.opacity = glowAlpha.toFixed(2);
+      }
+    } else {
+      if (heroTop && heroTop.style.opacity !== '0') heroTop.style.opacity = '0';
+      if (heroGlow && heroGlow.style.opacity !== '0') heroGlow.style.opacity = '0';
     }
     if (ambO1) ambO1.style.transform = 'translate3d(' + (-ratio * 65).toFixed(1) + 'px, ' + (ratio * 145).toFixed(1) + 'px, 0) scale(' + (1 + ratio * 0.25).toFixed(3) + ')';
     if (ambO2) ambO2.style.transform = 'translate3d(' + (ratio * 70).toFixed(1) + 'px, ' + (-ratio * 130).toFixed(1) + 'px, 0) scale(' + (1.08 - ratio * 0.16).toFixed(3) + ')';
