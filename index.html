@@ -120,7 +120,7 @@
   }
   html.lg .font-btn { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-  /* Webzine Chapter Opener */
+  /* Webzine Chapter Opener (Level 1) */
   section { padding: 48px var(--pad) 0; scroll-margin-top: 54px; }
   .chap-head {
     border-top: 3px solid var(--rule);
@@ -133,7 +133,7 @@
     color: var(--cobalt); text-transform: uppercase; margin-bottom: 6px;
   }
   .chap-head h2 {
-    margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.035em;
+    margin: 0; font-size: 27px; font-weight: 900; letter-spacing: -0.035em;
     line-height: 1.2; color: var(--ink);
   }
   .chap-head p {
@@ -141,20 +141,20 @@
     letter-spacing: -0.02em;
   }
 
-  /* Program Order List (Interactive TOC) */
+  /* Program Order List (Level 2-A) */
   .order-list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
   .order-row {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 4px; border-bottom: 1px solid var(--hair);
+    padding: 15px 4px; border-bottom: 1px solid var(--hair);
     text-decoration: none; color: inherit; transition: background .18s ease;
   }
   .order-row:active { background: var(--surface); }
   .order-left { display: flex; align-items: center; gap: 12px; }
   .order-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--cobalt); flex: 0 0 auto; }
-  .order-row strong { font-size: calc(var(--fs-base) + 0.5px); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  .order-row strong { font-size: calc(var(--fs-base) + 1.5px); font-weight: 700; color: var(--ink); letter-spacing: -0.025em; }
   .order-arrow { font-size: 13px; color: var(--muted); font-weight: 600; }
 
-  /* Webzine Article Block */
+  /* Webzine Article Block (Level 2-B) */
   .article {
     padding: 28px 0 32px;
     border-top: 1px solid var(--hair);
@@ -175,15 +175,15 @@
     background: radial-gradient(ellipse 90% 100% at 18% 45%, rgba(25,181,254,0.22) 0%, rgba(224,242,254,0.48) 45%, rgba(255,255,255,0) 80%);
   }
   .art-head h3 {
-    margin: 0; font-size: calc(var(--fs-base) + 6px); font-weight: 900;
+    margin: 0; font-size: calc(var(--fs-base) + 5.5px); font-weight: 900;
     color: var(--navy); line-height: 1.3; letter-spacing: -0.035em;
   }
   .art-lead {
-    margin: 7px 0 0; font-size: var(--fs-sub); color: var(--muted);
+    margin: 6px 0 0; font-size: var(--fs-sub); color: var(--muted);
     line-height: 1.5; font-weight: 500; letter-spacing: -0.025em;
   }
   .art-src {
-    margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: -0.02em;
+    margin-top: 7px; font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: -0.02em;
   }
 
   /* Scroll Reveal Rhythm */
@@ -196,7 +196,7 @@
     .reveal { opacity: 1; transform: none; transition: none; }
   }
 
-  /* Key Figures */
+  /* Key Figures (Prominent KPI) */
   .stat-row {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
     padding: 14px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
@@ -204,24 +204,31 @@
   }
   .stat-row.two { grid-template-columns: 1fr 1fr; gap: 14px; }
   .stat-item strong {
-    display: block; font-size: calc(var(--fs-base) + 2px); font-weight: 900;
+    display: block; font-size: calc(var(--fs-base) + 3.5px); font-weight: 900;
     color: var(--ink); line-height: 1.25; letter-spacing: -0.035em;
   }
   .stat-item span {
     display: block; font-size: var(--fs-sm); color: var(--muted);
-    margin-top: 4px; line-height: 1.4; letter-spacing: -0.03em;
+    margin-top: 4px; line-height: 1.4; letter-spacing: -0.03em; font-weight: 400;
   }
 
-  /* Editorial Copy & Clear Typographic Hierarchy */
-  .copy-group { margin: 22px 0; }
+  /* Editorial Copy & Clear Typographic Hierarchy (Level 3 Label + Level 4 Body) */
+  .copy-group { margin: 20px 0; }
   .copy-label {
-    font-size: calc(var(--fs-base) + 1.5px); font-weight: 800; color: var(--navy);
-    margin-bottom: 8px; letter-spacing: -0.025em;
-    display: flex; align-items: center; gap: 7px;
+    font-size: var(--fs-base); font-weight: 800; color: var(--navy);
+    margin-bottom: 7px; letter-spacing: -0.025em;
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px;
   }
   .copy-label::before {
-    content: ""; display: inline-block; width: 3px; height: 14px;
+    content: ""; display: inline-block; width: 3px; height: 13px;
     background: var(--cobalt); border-radius: 2px; flex: 0 0 auto;
+    align-self: center;
+  }
+  .copy-label .sub-note {
+    font-size: var(--fs-sm); font-weight: 500; color: var(--muted); letter-spacing: -0.02em;
+  }
+  .copy-label .sub-store {
+    font-size: var(--fs-sub); font-weight: 700; color: var(--cobalt); letter-spacing: -0.02em;
   }
   .copy-group ul {
     margin: 0; padding-left: 18px; font-size: calc(var(--fs-base) - 0.5px); color: var(--body);
@@ -450,7 +457,7 @@
         <div class="flow-item"><strong>실행지원</strong><span>9~12월</span></div>
         <div class="flow-item"><strong>운영관리와 성과공유</strong><span>12월</span></div>
       </div>
-      <div class="copy-label">점포별 지원 분야 · 누르면 해당 내용으로 이동</div>
+      <div class="copy-label">점포별 지원 분야 <span class="sub-note">· 누르면 해당 내용으로 이동</span></div>
       <div class="field-grid">
         <a class="field-item" href="#art-consulting"><span class="field-item-l">교육과 컨설팅</span><span class="field-item-r">↓</span></a>
         <a class="field-item" href="#art-hygiene"><span class="field-item-l">신청 및 행정 지원</span><span class="field-item-r">↓</span></a>
@@ -583,11 +590,11 @@
         <p class="art-lead">신청과 행정절차부터 예약, 광고, 촬영까지 실제 업무 중심 지원</p>
       </div>
       <div class="copy-group">
-        <div class="copy-label">온라인 판매 행정 · 송도수산</div>
+        <div class="copy-label">온라인 판매 행정 <span class="sub-store">· 송도수산</span></div>
         <ul><li>통신판매업 신고 안내와 스토어 개설</li></ul>
       </div>
       <div class="copy-group">
-        <div class="copy-label">예약상품과 결제 설정 · 신지연헤어트리, 화실라빠레뜨</div>
+        <div class="copy-label">예약상품과 결제 설정 <span class="sub-store">· 신지연헤어트리, 화실라빠레뜨</span></div>
         <ul><li>시술과 수업에 맞는 예약 운영 지원</li></ul>
       </div>
       <div class="copy-group">
@@ -746,7 +753,7 @@
         <ul><li>정담아, 티디에이 · 게시물 광고와 광고비 지원</li></ul>
       </div>
       <div class="copy-group">
-        <div class="copy-label">지역 카페와 SNS 홍보 · 언론 기사</div>
+        <div class="copy-label">지역 카페와 SNS 홍보 <span class="sub-note">· 언론 기사</span></div>
         <ul>
           <li>더좋은환경, 화실라빠레뜨, 논개수산, 마음수산 · 카드뉴스와 지역 게시물 연계</li>
           <li>언론 기사 송출 현황: 신지연헤어트리 및 신비꼬마김밥 기사 캡처</li>
