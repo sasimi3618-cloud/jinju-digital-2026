@@ -103,13 +103,11 @@
     position: absolute; inset: 0;
     background: url("assets/hero-fresh-hd.jpg") center 36% / cover no-repeat;
     transform: translate3d(0, 0, 0);
-    will-change: transform;
-    backface-visibility: hidden;
   }
   .hero-tablet-glow {
     position: absolute; left: 8%; bottom: 24%; width: 84%; height: 28%;
     pointer-events: none; z-index: 1;
-    transform: translateZ(0);
+    transform: translate3d(0, 0, 0);
   }
   #waveCanvas {
     width: 100%; height: 100%; display: block;
@@ -129,8 +127,6 @@
   }
   .hero-top {
     position: relative; z-index: 2;
-    will-change: transform, opacity;
-    backface-visibility: hidden;
   }
   .hero-bottom { position: relative; z-index: 2; }
   @keyframes riseFade {
@@ -245,7 +241,7 @@
   .nav-bar {
     position: sticky; top: 2px; z-index: 30;
     display: flex; align-items: center; justify-content: flex-start;
-    padding: 0 var(--pad); background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+    padding: 0 var(--pad); background: #FFFFFF;
     border-bottom: 1px solid var(--hair);
   }
   .nav { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; width: 100%; }
@@ -1348,15 +1344,8 @@
     waveRafId = requestAnimationFrame(animateWaves);
   }
 
-  // Scroll Progress, Nav Sync, Zero-Layout-Thrash GPU Composited Parallax
+  // Scroll Progress, Nav Sync (Native 60fps, Zero JS Parallax Lag)
   var scrollBar = document.getElementById('scrollBar');
-  var heroBg = document.getElementById('heroBg');
-  var heroTop = document.getElementById('heroTop');
-  var heroGlow = document.getElementById('heroGlow');
-  var ambO1 = document.getElementById('ambO1');
-  var ambO2 = document.getElementById('ambO2');
-  var ambO3 = document.getElementById('ambO3');
-  var ambO4 = document.getElementById('ambO4');
   var secs = Array.from(document.querySelectorAll('section[id]'));
   var navLinks = Array.from(document.querySelectorAll('#topNav a'));
   var cachedMaxH = 1;
@@ -1386,29 +1375,6 @@
       }
     }
 
-    // Hero: Pure GPU-Composited Parallax (Zero Transitions, Zero Scale/Zoom)
-    if (y < heroH + 100) {
-      if (heroBg) {
-        heroBg.style.transform = 'translate3d(0, ' + (y * 0.22).toFixed(1) + 'px, 0)';
-      }
-      if (heroTop) {
-        var fadeAlpha = Math.max(0, 1 - (y / 380));
-        var textShift = (y * 0.45).toFixed(1);
-        heroTop.style.transform = 'translate3d(0, -' + textShift + 'px, 0)';
-        heroTop.style.opacity = fadeAlpha.toFixed(2);
-      }
-      if (heroGlow) {
-        var glowAlpha = Math.max(0, 1 - (y / 320));
-        heroGlow.style.opacity = glowAlpha.toFixed(2);
-      }
-    } else {
-      if (heroTop && heroTop.style.opacity !== '0') heroTop.style.opacity = '0';
-      if (heroGlow && heroGlow.style.opacity !== '0') heroGlow.style.opacity = '0';
-    }
-    if (ambO1) ambO1.style.transform = 'translate3d(' + (-ratio * 65).toFixed(1) + 'px, ' + (ratio * 145).toFixed(1) + 'px, 0) scale(' + (1 + ratio * 0.25).toFixed(3) + ')';
-    if (ambO2) ambO2.style.transform = 'translate3d(' + (ratio * 70).toFixed(1) + 'px, ' + (-ratio * 130).toFixed(1) + 'px, 0) scale(' + (1.08 - ratio * 0.16).toFixed(3) + ')';
-    if (ambO3) ambO3.style.transform = 'translate3d(' + (-ratio * 55).toFixed(1) + 'px, ' + (-ratio * 105).toFixed(1) + 'px, 0) scale(' + (0.94 + ratio * 0.28).toFixed(3) + ')';
-    if (ambO4) ambO4.style.transform = 'translate3d(' + (ratio * 50).toFixed(1) + 'px, ' + (-ratio * 90).toFixed(1) + 'px, 0) scale(' + (1.04 + ratio * 0.18).toFixed(3) + ')';
     var cur = cachedSecTops[0] ? cachedSecTops[0].id : '';
     for (var si = 0; si < cachedSecTops.length; si++) {
       if (cachedSecTops[si].top - y <= 130) cur = cachedSecTops[si].id;
