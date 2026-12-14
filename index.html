@@ -159,8 +159,11 @@
   .hero-logos {
     display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 12px;
   }
-  .hero-logos img { height: 28px; width: auto; display: block; object-fit: contain; }
-  .hero-logos .lh { height: 24px; }
+  .hero-logos img {
+    height: 24px; width: auto; display: block; object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+  .hero-logos .lh { height: 21px; }
   .hero-logos .lsep { width: 1px; height: 20px; background: rgba(255,255,255,.28); }
   .hero-scroll-cue {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -485,9 +488,9 @@
       <div class="hero-logos-bar">
         <span class="hero-host-label">주최·주관</span>
         <div class="hero-logos">
-          <img src="assets/logo-jinju-darkbg.png" alt="(재)진주시상권활성화재단">
+          <img src="assets/logo-jinju.png" alt="(재)진주시상권활성화재단">
           <span class="lsep"></span>
-          <img class="lh" src="assets/logo-lh-darkbg.png" alt="한국토지주택공사(LH)">
+          <img class="lh" src="assets/logo-lh.png" alt="한국토지주택공사(LH)">
         </div>
       </div>
       <div class="hero-scroll-cue">
