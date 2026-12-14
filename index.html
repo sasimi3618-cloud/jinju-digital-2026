@@ -51,12 +51,12 @@
     background: transparent;
   }
 
-  /* Subtle Ambient Expanding Orbs & Depth Rings (Whole Page Background) */
+  /* Subtle Ambient Expanding Orbs & Depth Rings (Warm Neutral/Champagne, never clashing with blue subtitles) */
   .ambient-bg {
     position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
     width: 100%; max-width: 540px;
     pointer-events: none; z-index: 0; overflow: hidden;
-    background: linear-gradient(180deg, #F8FAFC 0%, #F4F7FB 50%, #F8FAFC 100%);
+    background: linear-gradient(180deg, #FAF9F6 0%, #F6F4EF 50%, #FAF9F6 100%);
   }
   .amb-orb {
     position: absolute; border-radius: 50%;
@@ -64,19 +64,19 @@
   }
   .amb-orb.o1 {
     width: 340px; height: 340px; top: 8%; right: -110px;
-    background: radial-gradient(circle, rgba(25, 181, 254, 0.11) 0%, rgba(25, 181, 254, 0.03) 50%, transparent 72%);
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.07) 0%, rgba(245, 158, 11, 0.025) 52%, transparent 74%);
   }
   .amb-orb.o2 {
     width: 380px; height: 380px; top: 44%; left: -140px;
-    background: radial-gradient(circle, rgba(29, 78, 216, 0.07) 0%, rgba(56, 189, 248, 0.03) 48%, transparent 72%);
+    background: radial-gradient(circle, rgba(168, 130, 90, 0.075) 0%, rgba(214, 188, 150, 0.025) 50%, transparent 74%);
   }
   .amb-orb.o3 {
     width: 300px; height: 300px; bottom: 6%; right: -90px;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, rgba(56, 189, 248, 0.03) 52%, transparent 74%);
+    background: radial-gradient(circle, rgba(148, 163, 184, 0.08) 0%, rgba(203, 213, 225, 0.03) 52%, transparent 74%);
   }
   .amb-ring {
     position: absolute; border-radius: 50%;
-    border: 1px solid rgba(25, 181, 254, 0.09);
+    border: 1px solid rgba(180, 140, 90, 0.11);
     will-change: transform, opacity;
   }
   .amb-ring.r1 {
@@ -85,7 +85,7 @@
   }
   .amb-ring.r2 {
     width: 320px; height: 320px; top: 56%; right: -120px;
-    border-color: rgba(15, 35, 66, 0.055);
+    border-color: rgba(148, 163, 184, 0.10);
     animation: ambPulse 12s 2s ease-in-out infinite alternate;
   }
   @keyframes ambPulse {
@@ -125,7 +125,7 @@
     100% { transform: scale(1) translateZ(0); }
   }
   .hero-tablet-glow {
-    position: absolute; left: 14%; bottom: 20%; width: 72%; height: 38%;
+    position: absolute; left: 8%; bottom: 18%; width: 84%; height: 28%;
     pointer-events: none; z-index: 1;
     transform: translateZ(0);
   }
@@ -306,7 +306,14 @@
   .order-left { display: flex; align-items: center; gap: 12px; }
   .order-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--cobalt); flex: 0 0 auto; }
   .order-row strong { font-size: calc(var(--fs-base) + 1.5px); font-weight: 700; color: var(--ink); letter-spacing: -0.025em; }
-  .order-arrow { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .order-arrow, .field-item-r {
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--cobalt); flex: 0 0 auto;
+  }
+  .tap-hand {
+    display: inline-block; width: 14px; height: 14px; vertical-align: middle;
+    fill: currentColor;
+  }
 
   /* Webzine Article Block (Level 2-B) */
   .article {
@@ -608,11 +615,11 @@
     </div>
     <div class="order-list reveal">
       <a class="order-row" href="#order"><span class="order-left"><i class="order-dot"></i><strong>개회 및 인사말씀</strong></span><span class="order-arrow"></span></a>
-      <a class="order-row" href="#progress"><span class="order-left"><i class="order-dot"></i><strong>사업 추진 경과</strong></span><span class="order-arrow">↓</span></a>
-      <a class="order-row" href="#cases"><span class="order-left"><i class="order-dot"></i><strong>우수사례 발표</strong></span><span class="order-arrow">↓</span></a>
-      <a class="order-row" href="#closing"><span class="order-left"><i class="order-dot"></i><strong>기념촬영</strong></span><span class="order-arrow">↓</span></a>
-      <a class="order-row" href="#closing"><span class="order-left"><i class="order-dot"></i><strong>만찬 및 상생 교류</strong></span><span class="order-arrow">↓</span></a>
-      <a class="order-row" href="#closing"><span class="order-left"><i class="order-dot"></i><strong>참석자 참여 이벤트</strong></span><span class="order-arrow">↓</span></a>
+      <a class="order-row" href="#progress"><span class="order-left"><i class="order-dot"></i><strong>사업 추진 경과</strong></span><span class="order-arrow"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="order-row" href="#cases"><span class="order-left"><i class="order-dot"></i><strong>우수사례 발표</strong></span><span class="order-arrow"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="order-row" href="#closing"><span class="order-left"><i class="order-dot"></i><strong>기념촬영</strong></span><span class="order-arrow"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="order-row" href="#closing"><span class="order-left"><i class="order-dot"></i><strong>만찬 및 상생 교류</strong></span><span class="order-arrow"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="order-row" href="#closing"><span class="order-left"><i class="order-dot"></i><strong>참석자 참여 이벤트</strong></span><span class="order-arrow"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </section>
 
@@ -640,12 +647,12 @@
       </div>
       <div class="copy-label">점포별 지원 분야 <span class="sub-note">· 누르면 해당 내용으로 이동</span></div>
       <div class="field-grid">
-        <a class="field-item" href="#art-consulting"><span class="field-item-l">교육과 컨설팅</span><span class="field-item-r">↓</span></a>
-        <a class="field-item" href="#art-hygiene"><span class="field-item-l">신청 및 행정 지원</span><span class="field-item-r">↓</span></a>
-        <a class="field-item" href="#art-online"><span class="field-item-l">플랫폼과 예약</span><span class="field-item-r">↓</span></a>
-        <a class="field-item" href="#art-content"><span class="field-item-l">콘텐츠 제작</span><span class="field-item-r">↓</span></a>
-        <a class="field-item" href="#art-ads"><span class="field-item-l">광고와 지역홍보</span><span class="field-item-r">↓</span></a>
-        <a class="field-item" href="#art-delivery"><span class="field-item-l">배달 및 택배</span><span class="field-item-r">↓</span></a>
+        <a class="field-item" href="#art-consulting"><span class="field-item-l">교육과 컨설팅</span><span class="field-item-r"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="field-item" href="#art-hygiene"><span class="field-item-l">신청 및 행정 지원</span><span class="field-item-r"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="field-item" href="#art-online"><span class="field-item-l">플랫폼과 예약</span><span class="field-item-r"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="field-item" href="#art-content"><span class="field-item-l">콘텐츠 제작</span><span class="field-item-r"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="field-item" href="#art-ads"><span class="field-item-l">광고와 지역홍보</span><span class="field-item-r"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="field-item" href="#art-delivery"><span class="field-item-l">배달 및 택배</span><span class="field-item-r"><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v3m0-2a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.65-4L3 12.5l1.5-1.5 3.5 1V11a1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </article>
 
@@ -1146,98 +1153,88 @@
       { r: 78, a: 0.10, v: 0.5 }
     ];
 
-    // 2. Order-related Icons & Badges
-    // Types: 0: Receipt, 1: Shopping Bag, 2: Credit Card / Pay, 3: Delivery Box, 4: Notification Bell
-    var iconPool = [
-      { type: 'receipt', label: '주문 접수' },
-      { type: 'bag',     label: '포장 완료' },
-      { type: 'card',    label: '결제 ₩24,000' },
-      { type: 'box',     label: '배송 출발' },
-      { type: 'bell',    label: '신규 예약' }
-    ];
+    // 2. Pure Order-related Icons (No text, pure circular neon glyph badges)
+    var iconPool = ['receipt', 'bag', 'card', 'box', 'bell', 'coffee'];
 
     var floatingItems = [];
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < 6; i++) {
+      var isLeft = (i % 2 === 0);
       floatingItems.push({
         idx: i,
-        data: iconPool[i % iconPool.length],
-        xRel: 0.30 + (i * 0.11), // spread horizontally across tablet
-        yRel: 0.80 + (i * 0.08), // start around tablet screen
-        vy: 0.0016 + Math.random() * 0.0012,
-        phase: i * 1.3,
-        scale: 0.85 + Math.random() * 0.25,
-        alpha: 0
+        type: iconPool[i % iconPool.length],
+        baseX: isLeft ? (0.14 + (i * 0.07)) : (0.66 + ((i - 1) * 0.07)),
+        yRel: 0.85 + (i * 0.05),
+        vy: 0.0024 + Math.random() * 0.0014,
+        vx: isLeft ? -0.0005 : 0.0005,
+        phase: i * 1.2,
+        r: 15 * wdpr
       });
     }
 
-    function drawIconBadge(ctx, x, y, item, alpha) {
+    function drawPureIcon(ctx, x, y, item, alpha) {
       ctx.save();
       ctx.translate(x, y);
       ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
 
-      // Glow backing
-      ctx.shadowColor = 'rgba(25, 181, 254, 0.7)';
+      ctx.shadowColor = 'rgba(25, 181, 254, 0.85)';
       ctx.shadowBlur = 10 * wdpr;
 
-      // Rounded pill badge
-      var bw = 96 * wdpr, bh = 24 * wdpr, br = 12 * wdpr;
-      var bx = -bw / 2, by = -bh / 2;
-
-      ctx.fillStyle = 'rgba(6, 25, 54, 0.82)';
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
-      ctx.lineWidth = 1 * wdpr;
+      var r = item.r;
+      ctx.fillStyle = 'rgba(6, 25, 54, 0.84)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.88)';
+      ctx.lineWidth = 1.3 * wdpr;
 
       ctx.beginPath();
-      ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, br) : ctx.rect(bx, by, bw, bh);
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Icon symbol (left)
-      var iconX = bx + 12 * wdpr, iconY = 0;
+      ctx.shadowBlur = 0;
       ctx.fillStyle = '#38BDF8';
       ctx.strokeStyle = '#38BDF8';
-      ctx.lineWidth = 1.2 * wdpr;
+      ctx.lineWidth = 1.4 * wdpr;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
 
-      if (item.data.type === 'receipt') {
-        // Mini receipt
-        ctx.strokeRect(iconX - 4 * wdpr, -5 * wdpr, 8 * wdpr, 10 * wdpr);
+      var t = item.type;
+      if (t === 'receipt') {
+        ctx.strokeRect(-4.5 * wdpr, -6 * wdpr, 9 * wdpr, 12 * wdpr);
         ctx.beginPath();
-        ctx.moveTo(iconX - 2 * wdpr, -2 * wdpr); ctx.lineTo(iconX + 2 * wdpr, -2 * wdpr);
-        ctx.moveTo(iconX - 2 * wdpr, 1 * wdpr);  ctx.lineTo(iconX + 2 * wdpr, 1 * wdpr);
+        ctx.moveTo(-2.5 * wdpr, -2.5 * wdpr); ctx.lineTo(2.5 * wdpr, -2.5 * wdpr);
+        ctx.moveTo(-2.5 * wdpr, 1 * wdpr);    ctx.lineTo(2.5 * wdpr, 1 * wdpr);
+        ctx.moveTo(-2.5 * wdpr, 4.5 * wdpr);  ctx.lineTo(1 * wdpr, 4.5 * wdpr);
         ctx.stroke();
-      } else if (item.data.type === 'bag') {
-        // Mini shopping bag
-        ctx.strokeRect(iconX - 4 * wdpr, -3 * wdpr, 8 * wdpr, 8 * wdpr);
+      } else if (t === 'bag') {
+        ctx.strokeRect(-5 * wdpr, -3.5 * wdpr, 10 * wdpr, 9 * wdpr);
         ctx.beginPath();
-        ctx.arc(iconX, -3 * wdpr, 2.5 * wdpr, Math.PI, 0);
+        ctx.arc(0, -3.5 * wdpr, 3.2 * wdpr, Math.PI, 0);
         ctx.stroke();
-      } else if (item.data.type === 'card') {
-        // Mini credit card
-        ctx.strokeRect(iconX - 5 * wdpr, -4 * wdpr, 10 * wdpr, 7 * wdpr);
-        ctx.fillRect(iconX - 5 * wdpr, -2 * wdpr, 10 * wdpr, 1.5 * wdpr);
-      } else if (item.data.type === 'box') {
-        // Mini delivery box
-        ctx.strokeRect(iconX - 4.5 * wdpr, -4.5 * wdpr, 9 * wdpr, 9 * wdpr);
+      } else if (t === 'card') {
+        ctx.strokeRect(-6 * wdpr, -4.5 * wdpr, 12 * wdpr, 9 * wdpr);
+        ctx.fillRect(-6 * wdpr, -2 * wdpr, 12 * wdpr, 2 * wdpr);
+        ctx.fillRect(-4 * wdpr, 1.5 * wdpr, 3.5 * wdpr, 1.5 * wdpr);
+      } else if (t === 'box') {
+        ctx.strokeRect(-5.5 * wdpr, -5.5 * wdpr, 11 * wdpr, 11 * wdpr);
         ctx.beginPath();
-        ctx.moveTo(iconX, -4.5 * wdpr); ctx.lineTo(iconX, 4.5 * wdpr);
+        ctx.moveTo(0, -5.5 * wdpr); ctx.lineTo(0, 5.5 * wdpr);
+        ctx.moveTo(-5.5 * wdpr, -1 * wdpr); ctx.lineTo(5.5 * wdpr, -1 * wdpr);
+        ctx.stroke();
+      } else if (t === 'coffee') {
+        ctx.strokeRect(-4.5 * wdpr, -4 * wdpr, 9 * wdpr, 8.5 * wdpr);
+        ctx.beginPath();
+        ctx.arc(4.5 * wdpr, -0.5 * wdpr, 2.5 * wdpr, -Math.PI / 2, Math.PI / 2);
         ctx.stroke();
       } else {
-        // Mini bell
         ctx.beginPath();
-        ctx.arc(iconX, -1 * wdpr, 3.5 * wdpr, Math.PI, 0);
-        ctx.lineTo(iconX + 4.5 * wdpr, 3 * wdpr);
-        ctx.lineTo(iconX - 4.5 * wdpr, 3 * wdpr);
+        ctx.arc(0, -2 * wdpr, 4.5 * wdpr, Math.PI, 0);
+        ctx.lineTo(5.5 * wdpr, 3.5 * wdpr);
+        ctx.lineTo(-5.5 * wdpr, 3.5 * wdpr);
         ctx.closePath();
         ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 5 * wdpr, 1.4 * wdpr, 0, Math.PI * 2);
+        ctx.fill();
       }
-
-      // Text label (right)
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold ' + (9.5 * wdpr) + 'px Pretendard, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(item.data.label, bx + 22 * wdpr, 0.5 * wdpr);
 
       ctx.restore();
     }
@@ -1284,32 +1281,31 @@
         wctx.restore();
       }
 
-      // 3. Floating order badges rising from electronic waves
+      // 3. Floating pure icons rising ONLY on tablet flanks, never touching woman's face
       for (var j = 0; j < floatingItems.length; j++) {
         var it = floatingItems[j];
         it.yRel -= it.vy;
-        it.phase += 0.022;
+        it.phase += 0.024;
+        it.baseX += it.vx;
 
-        // Reset when floated near top
-        if (it.yRel < 0.12) {
-          it.yRel = 0.88;
-          it.xRel = 0.28 + Math.random() * 0.44;
-          it.data = iconPool[(j + Math.floor(Math.random() * iconPool.length)) % iconPool.length];
+        if (it.yRel < 0.30) {
+          it.yRel = 0.90;
+          var isL = (j % 2 === 0);
+          it.baseX = isL ? (0.14 + Math.random() * 0.18) : (0.68 + Math.random() * 0.18);
+          it.type = iconPool[(j + Math.floor(Math.random() * iconPool.length)) % iconPool.length];
         }
 
-        // Horizontal gentle drift
-        var currentX = (it.xRel + Math.sin(it.phase) * 0.04) * w;
+        var currentX = (it.baseX + Math.sin(it.phase) * 0.03) * w;
         var currentY = it.yRel * h;
 
-        // Smooth fade-in near bottom, fade-out near top
         var curAlpha = 1;
-        if (it.yRel > 0.72) {
-          curAlpha = (0.88 - it.yRel) / 0.16;
-        } else if (it.yRel < 0.32) {
-          curAlpha = (it.yRel - 0.12) / 0.20;
+        if (it.yRel > 0.76) {
+          curAlpha = (0.90 - it.yRel) / 0.14;
+        } else if (it.yRel < 0.52) {
+          curAlpha = (it.yRel - 0.30) / 0.22;
         }
 
-        drawIconBadge(wctx, currentX, currentY, it, curAlpha);
+        drawPureIcon(wctx, currentX, currentY, it, curAlpha);
       }
 
       requestAnimationFrame(animateWaves);
