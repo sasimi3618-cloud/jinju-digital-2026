@@ -21,11 +21,6 @@
     --rule: #0F172A;
     --hair: #E2E8F0;
     --pad: 20px;
-    --fs-base: 15px;
-    --fs-sub: 13.5px;
-    --fs-sm: 12.5px;
-  }
-  html.lg {
     --fs-base: 17.5px;
     --fs-sub: 15.5px;
     --fs-sm: 14px;
@@ -254,25 +249,18 @@
   .scroll-prog i { display: block; height: 100%; width: 0%; background: var(--ink); transition: width .08s linear; }
   .nav-bar {
     position: sticky; top: 2px; z-index: 30;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: flex-start;
     padding: 0 var(--pad); background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--hair);
   }
-  .nav { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+  .nav { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; width: 100%; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a {
-    text-decoration: none; font-size: 13.5px; font-weight: 700;
+    text-decoration: none; font-size: 14.5px; font-weight: 700;
     color: var(--muted); padding: 13px 0; border-bottom: 2px solid transparent;
     white-space: nowrap; letter-spacing: -0.02em; transition: color .2s, border-color .2s;
   }
   .nav a.active { color: var(--ink); border-bottom-color: var(--ink); }
-  .font-btn {
-    flex: 0 0 auto; margin-left: 8px;
-    border: 1px solid var(--hair); background: var(--surface); color: var(--ink);
-    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 2px; cursor: pointer;
-    letter-spacing: -0.02em;
-  }
-  html.lg .font-btn { background: var(--ink); color: #fff; border-color: var(--ink); }
 
   /* Webzine Chapter Opener (Level 1) */
   section { padding: 48px var(--pad) 0; scroll-margin-top: 54px; }
@@ -603,7 +591,6 @@
       <a href="#cases">우수사례</a>
       <a href="#closing">교류·이벤트</a>
     </nav>
-    <button class="font-btn" id="fontBtn" type="button">가+ 크게</button>
   </div>
 
   <!-- 진행 순서 -->
@@ -1070,12 +1057,6 @@
 
 <script>
 (function(){
-  var fontBtn = document.getElementById('fontBtn');
-  fontBtn.addEventListener('click', function(){
-    var isLg = document.documentElement.classList.toggle('lg');
-    fontBtn.textContent = isLg ? '가- 기본' : '가+ 크게';
-  });
-
   // Lightbox + Caption
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
