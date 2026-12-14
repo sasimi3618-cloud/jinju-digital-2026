@@ -97,11 +97,14 @@
     display: flex; flex-direction: column; justify-content: space-between;
     padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px;
     box-sizing: border-box;
+    contain: layout paint;
   }
   .hero-bg {
     position: absolute; inset: 0;
     background: url("assets/hero-fresh-hd.jpg") center 36% / cover no-repeat;
-    transform: translateZ(0);
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    backface-visibility: hidden;
   }
   .hero-tablet-glow {
     position: absolute; left: 8%; bottom: 24%; width: 84%; height: 28%;
@@ -126,8 +129,8 @@
   }
   .hero-top {
     position: relative; z-index: 2;
-    transition: transform .05s linear, opacity .05s linear;
     will-change: transform, opacity;
+    backface-visibility: hidden;
   }
   .hero-bottom { position: relative; z-index: 2; }
   @keyframes riseFade {
@@ -238,7 +241,7 @@
 
   /* Sticky Nav + Font Toggle */
   .scroll-prog { position: sticky; top: 0; z-index: 35; height: 2px; width: 100%; background: var(--hair); }
-  .scroll-prog i { display: block; height: 100%; width: 0%; background: var(--ink); transition: width .08s linear; }
+  .scroll-prog i { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left center; transform: scaleX(0); will-change: transform; }
   .nav-bar {
     position: sticky; top: 2px; z-index: 30;
     display: flex; align-items: center; justify-content: flex-start;
@@ -1151,11 +1154,19 @@
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
+  var heroStage = document.getElementById('heroStage');
+  if (heroStage && heroStage.offsetHeight > 0) {
+    heroStage.style.height = heroStage.offsetHeight + 'px';
+  }
+  var heroH = heroStage ? heroStage.offsetHeight : 760;
+  var waveRunning = true;
+  var waveRafId = 0;
+
   // Electronic Ripple Waves & Floating Order Cyber Icons Animation
   var waveCv = document.getElementById('waveCanvas');
   if (waveCv && waveCv.getContext) {
     var wctx = waveCv.getContext('2d');
-    var wdpr = Math.min(2, window.devicePixelRatio || 1);
+    var wdpr = Math.min(1.5, window.devicePixelRatio || 1);
     function resizeWave(){
       var rect = waveCv.getBoundingClientRect();
       waveCv.width = Math.max(1, rect.width * wdpr);
@@ -1328,12 +1339,16 @@
         drawPureIcon(wctx, currentX, currentY, it, curAlpha);
       }
 
-      requestAnimationFrame(animateWaves);
+      if (waveRunning) {
+        waveRafId = requestAnimationFrame(animateWaves);
+      } else {
+        waveRafId = 0;
+      }
     }
-    requestAnimationFrame(animateWaves);
+    waveRafId = requestAnimationFrame(animateWaves);
   }
 
-  // Scroll Progress, Nav Sync, Error-Free Text vs Background Separation (Zero Zoom/Scale)
+  // Scroll Progress, Nav Sync, Zero-Layout-Thrash GPU Composited Parallax
   var scrollBar = document.getElementById('scrollBar');
   var heroBg = document.getElementById('heroBg');
   var heroTop = document.getElementById('heroTop');
@@ -1344,16 +1359,35 @@
   var ambO4 = document.getElementById('ambO4');
   var secs = Array.from(document.querySelectorAll('section[id]'));
   var navLinks = Array.from(document.querySelectorAll('#topNav a'));
+  var cachedMaxH = 1;
+  var cachedSecTops = [];
+  function cacheLayoutMetrics(){
+    cachedMaxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var sy = window.scrollY || window.pageYOffset || 0;
+    cachedSecTops = secs.map(function(s){ return { id: s.id, top: s.getBoundingClientRect().top + sy }; });
+  }
+  cacheLayoutMetrics();
+  window.addEventListener('load', cacheLayoutMetrics);
+  window.addEventListener('resize', cacheLayoutMetrics);
+
   var ticking = false;
   function updateScroll(){
     ticking = false;
     var y = window.scrollY || window.pageYOffset || 0;
-    var maxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var ratio = Math.min(1, y / maxH);
-    if (scrollBar) scrollBar.style.width = (ratio * 100) + '%';
+    var ratio = Math.min(1, Math.max(0, y / cachedMaxH));
+    if (scrollBar) scrollBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
 
-    // Hero: Clean, Glitch-Free Text vs Background Parallax (Zero Scale/Zoom)
-    if (y < 850) {
+    // Pause heavy canvas animation when hero scrolls offscreen in mobile WebViews
+    var shouldRunWave = (y < heroH + 60);
+    if (shouldRunWave !== waveRunning) {
+      waveRunning = shouldRunWave;
+      if (waveRunning && !waveRafId && typeof animateWaves === 'function') {
+        waveRafId = requestAnimationFrame(animateWaves);
+      }
+    }
+
+    // Hero: Pure GPU-Composited Parallax (Zero Transitions, Zero Scale/Zoom)
+    if (y < heroH + 100) {
       if (heroBg) {
         heroBg.style.transform = 'translate3d(0, ' + (y * 0.22).toFixed(1) + 'px, 0)';
       }
@@ -1375,8 +1409,10 @@
     if (ambO2) ambO2.style.transform = 'translate3d(' + (ratio * 70).toFixed(1) + 'px, ' + (-ratio * 130).toFixed(1) + 'px, 0) scale(' + (1.08 - ratio * 0.16).toFixed(3) + ')';
     if (ambO3) ambO3.style.transform = 'translate3d(' + (-ratio * 55).toFixed(1) + 'px, ' + (-ratio * 105).toFixed(1) + 'px, 0) scale(' + (0.94 + ratio * 0.28).toFixed(3) + ')';
     if (ambO4) ambO4.style.transform = 'translate3d(' + (ratio * 50).toFixed(1) + 'px, ' + (-ratio * 90).toFixed(1) + 'px, 0) scale(' + (1.04 + ratio * 0.18).toFixed(3) + ')';
-    var cur = secs[0] ? secs[0].id : '';
-    secs.forEach(function(s){ if (s.getBoundingClientRect().top <= 130) cur = s.id; });
+    var cur = cachedSecTops[0] ? cachedSecTops[0].id : '';
+    for (var si = 0; si < cachedSecTops.length; si++) {
+      if (cachedSecTops[si].top - y <= 130) cur = cachedSecTops[si].id;
+    }
     navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
   }
   function onScroll(){
