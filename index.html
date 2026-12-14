@@ -45,9 +45,52 @@
     -webkit-font-smoothing: antialiased;
   }
   .wrap {
+    position: relative; z-index: 1;
     max-width: 540px; margin: 0 auto;
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
-    background: var(--paper);
+    background: transparent;
+  }
+
+  /* Subtle Ambient Expanding Orbs & Depth Rings (Whole Page Background) */
+  .ambient-bg {
+    position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 540px;
+    pointer-events: none; z-index: 0; overflow: hidden;
+    background: linear-gradient(180deg, #F8FAFC 0%, #F4F7FB 50%, #F8FAFC 100%);
+  }
+  .amb-orb {
+    position: absolute; border-radius: 50%;
+    will-change: transform;
+  }
+  .amb-orb.o1 {
+    width: 340px; height: 340px; top: 8%; right: -110px;
+    background: radial-gradient(circle, rgba(25, 181, 254, 0.11) 0%, rgba(25, 181, 254, 0.03) 50%, transparent 72%);
+  }
+  .amb-orb.o2 {
+    width: 380px; height: 380px; top: 44%; left: -140px;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.07) 0%, rgba(56, 189, 248, 0.03) 48%, transparent 72%);
+  }
+  .amb-orb.o3 {
+    width: 300px; height: 300px; bottom: 6%; right: -90px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, rgba(56, 189, 248, 0.03) 52%, transparent 74%);
+  }
+  .amb-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(25, 181, 254, 0.09);
+    will-change: transform, opacity;
+  }
+  .amb-ring.r1 {
+    width: 240px; height: 240px; top: 18%; left: -80px;
+    animation: ambPulse 9s ease-in-out infinite alternate;
+  }
+  .amb-ring.r2 {
+    width: 320px; height: 320px; top: 56%; right: -120px;
+    border-color: rgba(15, 35, 66, 0.055);
+    animation: ambPulse 12s 2s ease-in-out infinite alternate;
+  }
+  @keyframes ambPulse {
+    0% { transform: scale(0.92); opacity: 0.45; }
+    100% { transform: scale(1.16); opacity: 0.95; }
   }
 
   /* Masthead */
@@ -492,6 +535,13 @@
 </style>
 </head>
 <body>
+<div class="ambient-bg" aria-hidden="true">
+  <div class="amb-orb o1" id="ambO1"></div>
+  <div class="amb-orb o2" id="ambO2"></div>
+  <div class="amb-orb o3" id="ambO3"></div>
+  <div class="amb-ring r1"></div>
+  <div class="amb-ring r2"></div>
+</div>
 <div class="wrap">
   <header class="hero" id="heroStage">
     <div class="hero-bg" id="heroBg"></div>
@@ -1267,9 +1317,12 @@
     requestAnimationFrame(animateWaves);
   }
 
-  // Scroll Progress, Nav Sync, Clean 60fps Subtle Parallax
+  // Scroll Progress, Nav Sync, Clean 60fps Subtle Parallax + Ambient Orbs Drift
   var scrollBar = document.getElementById('scrollBar');
   var heroBg = document.getElementById('heroBg');
+  var ambO1 = document.getElementById('ambO1');
+  var ambO2 = document.getElementById('ambO2');
+  var ambO3 = document.getElementById('ambO3');
   var secs = Array.from(document.querySelectorAll('section[id]'));
   var navLinks = Array.from(document.querySelectorAll('#topNav a'));
   var ticking = false;
@@ -1277,10 +1330,14 @@
     ticking = false;
     var y = window.scrollY || window.pageYOffset || 0;
     var maxH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (scrollBar) scrollBar.style.width = Math.min(100, (y / maxH) * 100) + '%';
+    var ratio = Math.min(1, y / maxH);
+    if (scrollBar) scrollBar.style.width = (ratio * 100) + '%';
     if (heroBg && y < 900) {
       heroBg.style.transform = 'translate3d(0, ' + (y * 0.18).toFixed(1) + 'px, 0)';
     }
+    if (ambO1) ambO1.style.transform = 'translate3d(' + (-ratio * 28).toFixed(1) + 'px, ' + (ratio * 70).toFixed(1) + 'px, 0) scale(' + (1 + ratio * 0.12).toFixed(3) + ')';
+    if (ambO2) ambO2.style.transform = 'translate3d(' + (ratio * 34).toFixed(1) + 'px, ' + (-ratio * 60).toFixed(1) + 'px, 0) scale(' + (1.05 - ratio * 0.1).toFixed(3) + ')';
+    if (ambO3) ambO3.style.transform = 'translate3d(' + (-ratio * 22).toFixed(1) + 'px, ' + (-ratio * 45).toFixed(1) + 'px, 0) scale(' + (0.95 + ratio * 0.15).toFixed(3) + ')';
     var cur = secs[0] ? secs[0].id : '';
     secs.forEach(function(s){ if (s.getBoundingClientRect().top <= 130) cur = s.id; });
     navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
