@@ -75,6 +75,22 @@
     background: url("assets/hero-fresh-hd.jpg") center 36% / cover no-repeat;
     will-change: transform;
     transform: translateZ(0);
+    animation: heroZoomIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes heroZoomIn {
+    0% { transform: scale(1.06) translateZ(0); }
+    100% { transform: scale(1) translateZ(0); }
+  }
+  .hero-tablet-glow {
+    position: absolute; left: 26%; bottom: 26%; width: 42%; height: 22%;
+    background: radial-gradient(ellipse at center, rgba(25, 181, 254, 0.32) 0%, rgba(25, 181, 254, 0.08) 55%, rgba(25, 181, 254, 0) 78%);
+    pointer-events: none; z-index: 1;
+    animation: tabletBreath 3.2s ease-in-out infinite alternate;
+    transform: translateZ(0);
+  }
+  @keyframes tabletBreath {
+    0% { opacity: 0.45; transform: scale(0.94) translateZ(0); }
+    100% { opacity: 0.95; transform: scale(1.08) translateZ(0); }
   }
   .hero-grad {
     position: absolute; inset: 0;
@@ -89,14 +105,28 @@
     pointer-events: none;
   }
   .hero-top, .hero-bottom { position: relative; z-index: 2; }
+  @keyframes riseFade {
+    0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes ruleDraw {
+    0% { transform: scaleX(0); opacity: 0; }
+    100% { transform: scaleX(1); opacity: 1; }
+  }
+  @keyframes pxPulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.12); }
+  }
   .hero-rule-top {
     height: 1px; background: rgba(255,255,255,.28); margin-bottom: 24px;
-    width: 68%;
+    width: 68%; transform-origin: left center;
+    animation: ruleDraw 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .hero-kicker {
     display: flex; align-items: center; gap: 10px;
     font-size: 14px; font-weight: 700; color: #E2E8F0; margin-bottom: 12px;
     letter-spacing: -0.02em;
+    animation: riseFade 0.65s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .hero-kicker::before {
     content: ""; width: 3.5px; height: 15px; background: #19B5FE; display: block; flex: 0 0 auto;
@@ -106,6 +136,7 @@
     font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
     font-size: 46px; font-weight: 900; line-height: 1.04; letter-spacing: -.04em; color: #FFFFFF;
     display: flex; flex-direction: column; align-items: flex-start;
+    animation: riseFade 0.75s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .hero h1 .yr {
     display: block; color: #19B5FE; font-size: 52px; font-weight: 300;
@@ -119,15 +150,21 @@
     gap: 2px; margin-bottom: 8px;
   }
   .px-cluster i { display: block; }
-  .px-c1 { grid-column: 3; grid-row: 1; background: #38BDF8; }
-  .px-c2 { grid-column: 2; grid-row: 2; background: #0EA5E9; }
-  .px-c3 { grid-column: 1; grid-row: 3; background: #0284C7; }
+  .px-c1 { grid-column: 3; grid-row: 1; background: #38BDF8; animation: pxPulse 2.4s 0.0s ease-in-out infinite; }
+  .px-c2 { grid-column: 2; grid-row: 2; background: #0EA5E9; animation: pxPulse 2.4s 0.3s ease-in-out infinite; }
+  .px-c3 { grid-column: 1; grid-row: 3; background: #0284C7; animation: pxPulse 2.4s 0.6s ease-in-out infinite; }
   .hero-short-rule {
     width: 34px; height: 1.5px; background: rgba(255,255,255,.5); margin: 20px 0 14px;
+    transform-origin: left center;
+    animation: ruleDraw 0.6s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .hero-quote {
     margin: 0; font-size: 15px; color: #CBD5E1; line-height: 1.5; font-weight: 400;
     letter-spacing: -0.02em;
+    animation: riseFade 0.75s 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-bottom {
+    animation: riseFade 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .hero-quote strong { color: #FFFFFF; font-weight: 700; display: block; }
   .hero-info-grid {
@@ -460,6 +497,7 @@
 <div class="wrap">
   <header class="hero" id="heroStage">
     <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-tablet-glow" aria-hidden="true"></div>
     <div class="hero-grad"></div>
     <div class="hero-top">
       <div class="hero-rule-top"></div>
