@@ -12,12 +12,13 @@
     --ink: #0F172A;
     --navy: #14284B;
     --cobalt: #1D56C6;
-    --sky: #EBF2FF;
+    --tint: #EEF4FA;
     --cyan: #19B5FE;
     --white: #FFFFFF;
-    --muted: #475569;
-    --line: #E2E8F0;
-    --soft: #F8FAFC;
+    --muted: #64748B;
+    --body: #334155;
+    --rule: #E2E8F0;
+    --pad: 20px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
@@ -29,246 +30,190 @@
     -webkit-font-smoothing: antialiased;
   }
   .wrap {
-    max-width: 540px; margin: 0 auto;
+    max-width: 520px; margin: 0 auto;
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
     background: var(--white);
   }
 
+  /* Masthead aligned to --pad grid */
   .masthead {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 13px 18px; background: var(--white);
-    border-bottom: 1px solid var(--line);
+    padding: 14px var(--pad); border-bottom: 1px solid var(--rule);
   }
   .logos { display: flex; align-items: center; gap: 10px; }
-  .logos img { height: 20px; width: auto; display: block; object-fit: contain; }
-  .logos .lh { height: 18px; }
-  .logos .sep { width: 1px; height: 12px; background: var(--line); }
-  .mast-pill {
-    font-size: 11px; font-weight: 700; color: var(--cobalt);
-    background: var(--sky); padding: 4px 10px; border-radius: 999px;
-  }
+  .logos img { height: 18px; width: auto; display: block; object-fit: contain; }
+  .logos .lh { height: 16px; }
+  .logos .sep { width: 1px; height: 11px; background: var(--rule); }
+  .mast-date { font-size: 11.5px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
 
+  /* Hero */
   .hero {
-    position: relative; min-height: 540px; height: 74vh; max-height: 640px;
+    position: relative; min-height: 520px; height: 70vh; max-height: 600px;
     overflow: hidden; background: #06132B; color: #fff;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 28px 22px 20px;
+    padding: 28px var(--pad) 24px;
   }
   .hero-bg {
     position: absolute; inset: 0;
     background: url("assets/hero-chokseokru.jpg") 62% 58% / cover no-repeat;
-    transform: scale(1.04);
-    animation: heroZoom 18s ease-in-out infinite alternate;
-  }
-  @keyframes heroZoom {
-    0% { transform: scale(1.03) translateY(0); }
-    100% { transform: scale(1.10) translateY(-6px); }
   }
   .hero-grad {
     position: absolute; inset: 0;
-    background:
-      linear-gradient(180deg, rgba(6,19,43,.92) 0%, rgba(6,19,43,.68) 38%, rgba(6,19,43,.18) 68%, rgba(6,19,43,.90) 100%),
-      linear-gradient(90deg, rgba(6,19,43,.76) 0%, rgba(6,19,43,.28) 58%, rgba(6,19,43,.04) 100%);
+    background: linear-gradient(180deg, rgba(6,19,43,.90) 0%, rgba(6,19,43,.58) 42%, rgba(6,19,43,.22) 68%, rgba(6,19,43,.92) 100%);
   }
-  .hero-grid {
-    position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 0%, transparent 55%);
-  }
-  .hero-top { position: relative; z-index: 2; }
+  .hero-top, .hero-bottom { position: relative; z-index: 2; }
   .hero-kicker {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 13.5px; font-weight: 700; color: #E2E8F0; margin-bottom: 10px;
+    font-size: 13px; font-weight: 700; color: #CBD5E1; margin-bottom: 10px;
+    padding-left: 10px; border-left: 3px solid var(--cyan);
   }
-  .hero-kicker i { width: 4px; height: 14px; border-radius: 2px; background: var(--cyan); display: inline-block; }
   .hero h1 { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.08; letter-spacing: -.04em; }
-  .hero h1 .yr { display: inline-block; color: var(--cyan); font-size: 34px; font-weight: 800; margin-bottom: 2px; }
-  .hero-title-row { display: inline-flex; align-items: flex-end; gap: 10px; }
-  .px-cluster { display: inline-grid; grid-template-columns: repeat(2, 9px); gap: 4px; margin-bottom: 6px; }
-  .px-cluster span { width: 9px; height: 9px; border-radius: 2px; display: block; }
-  .px-cluster .p1 { background: #19B5FE; }
-  .px-cluster .p2 { background: #60A5FA; opacity: .7; }
-  .px-cluster .p3 { background: #38BDF8; grid-column: 2; }
-
-  .hero-bottom { position: relative; z-index: 2; }
+  .hero h1 .yr { display: block; color: var(--cyan); font-size: 32px; font-weight: 800; margin-bottom: 2px; }
   .hero-quote {
-    margin: 0 0 12px; font-size: 13px; color: #E2E8F0; line-height: 1.48;
-    padding-left: 10px; border-left: 2.5px solid var(--cyan);
+    margin: 0 0 14px; font-size: 13px; color: #E2E8F0; line-height: 1.5;
+    padding-left: 10px; border-left: 2px solid var(--cyan);
   }
   .hero-meta {
-    display: grid; grid-template-columns: 1fr; gap: 8px;
-    padding: 12px 14px; border-radius: 12px;
-    background: rgba(6,19,43,.74); border: 1px solid rgba(255,255,255,.16);
-    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,.22); padding-top: 12px;
+    display: flex; flex-direction: column; gap: 5px; font-size: 12.5px;
   }
-  .hero-meta div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; }
+  .hero-meta div { display: flex; justify-content: space-between; gap: 12px; }
   .hero-meta small { color: #7DD3FC; font-weight: 700; flex: 0 0 auto; }
-  .hero-meta strong { color: #fff; font-weight: 700; text-align: right; }
+  .hero-meta strong { color: #fff; font-weight: 600; text-align: right; }
 
-  .scroll-prog { position: sticky; top: 0; z-index: 35; height: 3px; width: 100%; background: var(--line); }
-  .scroll-prog i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--cobalt), var(--cyan)); }
-
+  /* Sticky Minimal Tab Nav */
+  .scroll-prog { position: sticky; top: 0; z-index: 35; height: 2px; width: 100%; background: var(--rule); }
+  .scroll-prog i { display: block; height: 100%; width: 0%; background: var(--cobalt); }
   .nav {
-    position: sticky; top: 3px; z-index: 30;
-    display: flex; gap: 6px; padding: 10px 14px;
-    background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+    position: sticky; top: 2px; z-index: 30;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 0 var(--pad); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
   }
-  .nav::-webkit-scrollbar { display: none; }
   .nav a {
-    flex: 1 0 auto; text-align: center; text-decoration: none;
-    font-size: 12.5px; font-weight: 700; color: var(--muted);
-    padding: 7px 11px; border-radius: 999px; background: var(--soft);
+    text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 700;
+    color: var(--muted); padding: 12px 4px; border-bottom: 2px solid transparent;
   }
-  .nav a.active { background: var(--navy); color: #fff; }
+  .nav a.active { color: var(--navy); border-bottom-color: var(--cobalt); }
 
-  section { padding: 32px 18px 6px; scroll-margin-top: 56px; }
-  .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-  .sec-ico {
-    width: 44px; height: 44px; border-radius: 14px; flex: 0 0 auto;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--cobalt) 100%);
-    color: #fff; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 14px rgba(29,86,198,0.2);
-  }
-  .sec-ico svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-  .sec-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  /* Editorial Section Header */
+  section { padding: 36px var(--pad) 0; scroll-margin-top: 52px; }
+  .sec-hd { padding-bottom: 14px; border-bottom: 2px solid var(--navy); margin-bottom: 18px; }
+  .sec-hd h2 { margin: 0; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.2; }
+  .sec-hd p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
-  /* Order / Timetable */
-  .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .order-card {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--soft);
+  /* 1-line Order List (Hairline table) */
+  .order-list { display: flex; flex-direction: column; }
+  .order-row {
+    display: grid; grid-template-columns: 36px 1fr; align-items: baseline;
+    padding: 13px 0; border-bottom: 1px solid var(--rule);
   }
-  .order-card.hi { background: var(--sky); border-color: #BFDBFE; }
-  .order-num {
-    width: 28px; height: 28px; border-radius: 9px; flex: 0 0 auto;
-    background: var(--navy); color: #fff; font-size: 12px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .order-card.hi .order-num { background: var(--cobalt); }
-  .order-card strong { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .order-row span { font-size: 13px; font-weight: 800; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+  .order-row strong { font-size: 15px; font-weight: 700; color: var(--ink); }
 
-  /* Stage Cards (01 ~ 14) */
-  .stage {
-    border: 1px solid var(--line); border-radius: 18px; background: var(--white);
-    padding: 18px 16px; margin-bottom: 14px;
-    box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+  /* Editorial Stage (01 ~ 14) - NO outer boxes, NO nested boxes */
+  .stage { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .stage:last-child { border-bottom: none; }
+  .st-hd {
+    display: grid; grid-template-columns: 36px 1fr; gap: 0; align-items: start;
+    margin-bottom: 12px;
   }
-  .stage-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 10px; }
-  .stage-badge {
-    flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    width: 44px; height: 48px; border-radius: 12px;
-    background: var(--navy); color: #fff;
+  .st-num {
+    font-size: 14px; font-weight: 800; color: var(--cobalt);
+    font-variant-numeric: tabular-nums; padding-top: 3px;
   }
-  .stage-badge span { font-size: 15px; font-weight: 800; line-height: 1.1; }
-  .stage-badge svg { width: 14px; height: 14px; stroke: #7DD3FC; fill: none; stroke-width: 2.2; margin-top: 2px; }
-  .stage-titles h3 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.3; letter-spacing: -0.02em; }
-  .stage-titles p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-  .src-note { font-size: 11px; color: #64748B; margin-top: 4px; font-weight: 600; }
+  .st-title h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.3; letter-spacing: -0.02em; }
+  .st-title p { margin: 3px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .st-src { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-  /* Flow schematic for Slide 4 */
-  .flow-row { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
-  .flow-step {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 12px; border-radius: 11px; background: var(--soft); border: 1px solid var(--line);
-  }
-  .flow-left { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: var(--ink); }
-  .flow-left svg { width: 16px; height: 16px; stroke: var(--cobalt); fill: none; stroke-width: 2; }
-  .flow-when { font-size: 11.5px; font-weight: 700; color: var(--cobalt); background: var(--sky); padding: 2px 8px; border-radius: 999px; }
+  .st-body { padding-left: 36px; }
 
-  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
-  .cat-item {
-    display: flex; align-items: center; gap: 7px;
-    padding: 9px 10px; border-radius: 10px; background: var(--sky); color: var(--navy);
-    font-size: 12.5px; font-weight: 700;
+  /* Clean Editorial Columns/Rows (matching slide20_1 / slide22_1) */
+  .flow-grid { display: flex; flex-direction: column; border-top: 1px solid var(--rule); margin-bottom: 16px; }
+  .flow-item {
+    display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 8px;
+    padding: 9px 0; border-bottom: 1px solid var(--rule);
   }
-  .cat-item svg { width: 15px; height: 15px; stroke: var(--cobalt); fill: none; stroke-width: 2; flex: 0 0 auto; }
+  .flow-item svg, .ico { width: 16px; height: 16px; stroke: var(--cobalt); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+  .flow-item strong { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .flow-item span { font-size: 12px; font-weight: 700; color: var(--cobalt); }
 
-  /* Metric schematic boxes */
-  .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0; }
-  .metric-row.two { grid-template-columns: 1fr 1fr; }
-  .mbox {
-    padding: 10px 9px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line);
-    text-align: center;
+  .field-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px;
+    padding: 12px 14px; background: var(--tint); border-radius: 6px;
   }
-  .mbox strong { display: block; font-size: 15px; font-weight: 800; color: var(--cobalt); line-height: 1.2; }
-  .mbox span { display: block; font-size: 11px; color: var(--ink); margin-top: 3px; line-height: 1.35; font-weight: 600; }
+  .field-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--navy); }
 
-  /* Structured blocks inside stages */
-  .sub-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .sub-card {
-    padding: 10px 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line);
+  /* Key Figures Strip (editorial numbers, no card borders) */
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
   }
-  .sub-card-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-  .sub-card-head svg { width: 15px; height: 15px; stroke: var(--cobalt); fill: none; stroke-width: 2.2; flex: 0 0 auto; }
-  .sub-card ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: #334155; }
-  .sub-card li { margin-bottom: 3px; }
-  .sub-note {
-    margin-top: 9px; padding: 8px 11px; border-radius: 10px;
-    background: #F1F5F9; font-size: 12px; color: #334155; font-weight: 600;
+  .kpi-strip.two { grid-template-columns: 1fr 1fr; }
+  .kitem strong { display: block; font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .kitem span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+  /* Editorial Bullet Group */
+  .grp { margin-bottom: 12px; }
+  .grp:last-child { margin-bottom: 0; }
+  .grp-hd {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px;
+  }
+  .grp ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--body); }
+  .grp li { margin-bottom: 3px; line-height: 1.5; }
+  .note-line {
+    font-size: 12px; color: var(--navy); font-weight: 600;
+    padding: 8px 12px; background: var(--tint); border-radius: 4px; margin-top: 8px;
   }
 
-  /* Photo Gallery */
+  /* Photo Strip aligned to st-body grid */
   .photo-row {
-    display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 2px; margin-top: 10px;
+    display: flex; gap: 10px; overflow-x: auto; padding: 2px 0; margin-top: 12px;
     scrollbar-width: none;
   }
   .photo-row::-webkit-scrollbar { display: none; }
-  .photo-fig { flex: 0 0 auto; width: 156px; margin: 0; }
+  .photo-fig { flex: 0 0 auto; width: 152px; margin: 0; }
   .photo-fig img {
-    width: 156px; height: 108px; object-fit: cover; border-radius: 10px;
-    border: 1px solid var(--line); display: block; cursor: zoom-in;
+    width: 152px; height: 104px; object-fit: cover; border-radius: 4px;
+    border: 1px solid var(--rule); display: block; cursor: zoom-in;
   }
-  .photo-fig figcaption {
-    font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.3; font-weight: 600;
-  }
+  .photo-fig figcaption { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
 
-  /* Case studies */
-  .case-card {
-    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-    margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.05);
-    background: var(--white);
-  }
-  .case-card img { width: 100%; height: auto; display: block; cursor: zoom-in; }
-  .case-board { border-top: 1px solid var(--line); }
-  .case-cap {
-    padding: 12px 15px; font-size: 13.5px; font-weight: 700; color: var(--navy);
-    background: var(--soft); border-top: 1px solid var(--line);
+  /* Case Studies (clean, flat, editorial) */
+  .case-block { margin-bottom: 24px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .case-block img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+  .case-block img + img { border-top: 1px solid var(--rule); }
+  .case-meta {
     display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 14px; background: var(--tint); font-size: 13px;
   }
-  .case-cap span { font-size: 11.5px; color: var(--cobalt); font-weight: 700; }
+  .case-meta strong { color: var(--navy); font-weight: 800; }
+  .case-meta span { color: var(--cobalt); font-weight: 700; font-size: 12px; }
 
-  /* Closing / Event */
-  .closing-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-  .closing-card {
+  /* Closing */
+  .closing-list { border-top: 1px solid var(--rule); margin-bottom: 18px; }
+  .closing-row {
     display: flex; align-items: center; gap: 12px;
-    padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--soft);
+    padding: 13px 0; border-bottom: 1px solid var(--rule);
+    font-size: 14.5px; font-weight: 700; color: var(--ink);
   }
-  .closing-card svg { width: 22px; height: 22px; stroke: var(--cobalt); fill: none; stroke-width: 2; flex: 0 0 auto; }
-  .closing-card strong { font-size: 14.5px; font-weight: 800; color: var(--ink); }
-
-  .event-box {
-    border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--white);
-  }
+  .event-form { padding-top: 4px; }
   .inp {
-    width: 100%; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 11px;
-    font-size: 14px; font-family: inherit; margin-bottom: 8px;
+    width: 100%; padding: 11px 12px; border: 1px solid var(--rule); border-radius: 4px;
+    font-size: 14px; font-family: inherit; margin-bottom: 8px; background: var(--white);
   }
   .inp:focus { outline: none; border-color: var(--cobalt); }
   .btn-primary {
-    width: 100%; padding: 13px; border: none; border-radius: 11px;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--cobalt) 100%);
-    color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    width: 100%; padding: 13px; border: none; border-radius: 4px;
+    background: var(--navy); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
   }
-  .guestbook { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
-  .gb-item { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
-  .gb-item strong { color: var(--ink); }
+  .guestbook { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .gb-item { padding: 10px 12px; background: var(--tint); border-radius: 4px; font-size: 13px; }
 
   .footer {
-    margin-top: 28px; padding: 20px; border-top: 1px solid var(--line);
-    text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.65;
+    margin: 36px var(--pad) 0; padding: 18px 0 0; border-top: 1px solid var(--rule);
+    font-size: 11.5px; color: var(--muted); line-height: 1.65;
   }
 
   .lb {
@@ -276,7 +221,7 @@
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .lb.open { display: flex; }
-  .lb img { max-width: 100%; max-height: 88vh; border-radius: 10px; }
+  .lb img { max-width: 100%; max-height: 88vh; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -287,22 +232,15 @@
       <span class="sep"></span>
       <img class="lh" src="assets/logo-lh.png" alt="한국토지주택공사(LH)">
     </div>
-    <span class="mast-pill">2026. 12. 16.(수)</span>
+    <span class="mast-date">2026. 12. 16.(수)</span>
   </div>
 
   <header class="hero">
     <div class="hero-bg"></div>
     <div class="hero-grad"></div>
-    <div class="hero-grid"></div>
     <div class="hero-top">
-      <div class="hero-kicker"><i></i>디지털 전환 지원사업</div>
-      <h1>
-        <span class="yr">2026</span><br>
-        <span class="hero-title-row">
-          <span>성과공유회</span>
-          <span class="px-cluster" aria-hidden="true"><span class="p1"></span><span class="p2"></span><span class="p3"></span></span>
-        </span>
-      </h1>
+      <div class="hero-kicker">디지털 전환 지원사업</div>
+      <h1><span class="yr">2026</span>성과공유회</h1>
     </div>
     <div class="hero-bottom">
       <p class="hero-quote">“사업성과 및 우수사례 공유를 통한 소상공인 역량 강화와 교류 활성화”</p>
@@ -316,504 +254,503 @@
   <div class="scroll-prog"><i id="scrollBar"></i></div>
   <nav class="nav" id="topNav">
     <a href="#order" class="active">식순</a>
-    <a href="#progress">추진 경과 (01~14)</a>
-    <a href="#cases">우수사례 발표</a>
+    <a href="#progress">추진 경과</a>
+    <a href="#cases">우수사례</a>
     <a href="#closing">교류·이벤트</a>
   </nav>
 
-  <!-- 식순 -->
+  <!-- 식순 (한 줄 리스트) -->
   <section id="order">
-    <div class="sec-head">
-      <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></div>
-      <div><h2>성과공유회 진행 순서</h2><p>최종 원고 구성 기준</p></div>
+    <div class="sec-hd">
+      <h2>진행 순서</h2>
+      <p>성과공유회 식순</p>
     </div>
-    <div class="order-grid">
-      <div class="order-card"><span class="order-num">01</span><strong>개회 및 인사말씀</strong></div>
-      <div class="order-card hi"><span class="order-num">02</span><strong>사업 추진 경과</strong></div>
-      <div class="order-card hi"><span class="order-num">03</span><strong>우수사례 발표</strong></div>
-      <div class="order-card"><span class="order-num">04</span><strong>기념촬영</strong></div>
-      <div class="order-card"><span class="order-num">05</span><strong>만찬 및 상생 교류</strong></div>
-      <div class="order-card hi"><span class="order-num">06</span><strong>참석자 참여 이벤트</strong></div>
+    <div class="order-list">
+      <div class="order-row"><span>01</span><strong>개회 및 인사말씀</strong></div>
+      <div class="order-row"><span>02</span><strong>사업 추진 경과</strong></div>
+      <div class="order-row"><span>03</span><strong>우수사례 발표</strong></div>
+      <div class="order-row"><span>04</span><strong>기념촬영</strong></div>
+      <div class="order-row"><span>05</span><strong>만찬 및 상생 교류</strong></div>
+      <div class="order-row"><span>06</span><strong>참석자 참여 이벤트</strong></div>
     </div>
   </section>
 
   <!-- 사업 추진 경과 01~14 -->
   <section id="progress">
-    <div class="sec-head">
-      <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg></div>
-      <div><h2>사업 추진 경과</h2><p>01 ~ 14 단계별 추진 내용 및 현장 사진</p></div>
+    <div class="sec-hd">
+      <h2>사업 추진 경과</h2>
+      <p>01 ~ 14 단계별 추진 내용 및 현장 기록</p>
     </div>
 
     <!-- 01 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>01</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">01</div>
+        <div class="st-title">
           <h3>사업 개요와 추진 방향</h3>
           <p>소상공인의 온라인 고객 접점 확대와 디지털 운영 역량 향상</p>
         </div>
       </div>
-      <div class="sub-card">
-        <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>전체 추진 일정</div>
-        <div class="flow-row">
-          <div class="flow-step"><div class="flow-left"><svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/></svg>홍보와 모집</div><span class="flow-when">7~8월</span></div>
-          <div class="flow-step"><div class="flow-left"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>선정과 진단</div><span class="flow-when">8월</span></div>
-          <div class="flow-step"><div class="flow-left"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>교육과 컨설팅</div><span class="flow-when">8월 말부터</span></div>
-          <div class="flow-step"><div class="flow-left"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>실행지원</div><span class="flow-when">9~12월</span></div>
-          <div class="flow-step"><div class="flow-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>운영관리와 성과공유</div><span class="flow-when">12월</span></div>
+      <div class="st-body">
+        <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>전체 추진 일정</div>
+        <div class="flow-grid">
+          <div class="flow-item"><svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/></svg><strong>홍보와 모집</strong><span>7~8월</span></div>
+          <div class="flow-item"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><strong>선정과 진단</strong><span>8월</span></div>
+          <div class="flow-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><strong>교육과 컨설팅</strong><span>8월 말부터</span></div>
+          <div class="flow-item"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><strong>실행지원</strong><span>9~12월</span></div>
+          <div class="flow-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg><strong>운영관리와 성과공유</strong><span>12월</span></div>
         </div>
-      </div>
-      <div class="sub-card" style="margin-top:8px;">
-        <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>점포별 지원 분야</div>
-        <div class="cat-grid">
-          <div class="cat-item"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>교육과 컨설팅</div>
-          <div class="cat-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>신청 및 행정 지원</div>
-          <div class="cat-item"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>플랫폼과 예약</div>
-          <div class="cat-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>콘텐츠 제작</div>
-          <div class="cat-item"><svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/></svg>광고와 지역홍보</div>
-          <div class="cat-item"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>배달 및 택배</div>
+        <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>점포별 지원 분야</div>
+        <div class="field-grid">
+          <div class="field-item"><svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>교육과 컨설팅</div>
+          <div class="field-item"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>신청 및 행정 지원</div>
+          <div class="field-item"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>플랫폼과 예약</div>
+          <div class="field-item"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>콘텐츠 제작</div>
+          <div class="field-item"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/></svg>광고와 지역홍보</div>
+          <div class="field-item"><svg class="ico" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>배달 및 택배</div>
         </div>
       </div>
     </div>
 
     <!-- 02 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>02</span><svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">02</div>
+        <div class="st-title">
           <h3>여러 채널을 활용한 초기 모집 홍보</h3>
           <p>지역 온라인 채널과 전통시장 현장을 함께 활용한 참여점포 발굴</p>
         </div>
       </div>
-      <div class="metric-row">
-        <div class="mbox"><strong>11건</strong><span>지역 카페와 SNS 모집 안내</span></div>
-        <div class="mbox"><strong>2곳</strong><span>논개시장과 청과시장 현수막</span></div>
-        <div class="mbox"><strong>110부</strong><span>포스터 인쇄 및 배포 준비</span></div>
-      </div>
-      <div class="sub-list">
-        <div class="sub-card">
+      <div class="st-body">
+        <div class="kpi-strip">
+          <div class="kitem"><strong>11건</strong><span>지역 카페와 SNS 모집 안내</span></div>
+          <div class="kitem"><strong>2곳</strong><span>논개시장과 청과시장 현수막</span></div>
+          <div class="kitem"><strong>110부</strong><span>포스터 인쇄 및 배포 준비</span></div>
+        </div>
+        <div class="grp">
           <ul>
             <li>신청 링크와 접수 방법 안내</li>
             <li>모집 연장 시 마감일과 홍보물 갱신</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide05_1.jpg" alt="모집 포스터"><figcaption>모집 포스터</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide05_2.jpg" alt="지역 카페 및 SNS 모집 게시물"><figcaption>지역 카페 및 SNS 모집 게시물</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide05_3.jpg" alt="지역 카페 및 SNS 모집 게시물"><figcaption>지역 카페 및 SNS 모집 게시물</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide05_4.jpg" alt="논개시장 및 청과시장 현수막"><figcaption>논개시장 및 청과시장 현수막</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide05_5.jpg" alt="논개시장 및 청과시장 현수막"><figcaption>논개시장 및 청과시장 현수막</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide05_1.jpg" alt="모집 포스터"><figcaption>모집 포스터</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide05_2.jpg" alt="지역 카페 및 SNS 모집 게시물"><figcaption>지역 카페 및 SNS 모집 게시물</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide05_3.jpg" alt="지역 카페 및 SNS 모집 게시물"><figcaption>지역 카페 및 SNS 모집 게시물</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide05_4.jpg" alt="논개시장 및 청과시장 현수막"><figcaption>논개시장 및 청과시장 현수막</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide05_5.jpg" alt="논개시장 및 청과시장 현수막"><figcaption>논개시장 및 청과시장 현수막</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 03 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>03</span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">03</div>
+        <div class="st-title">
           <h3>사업설명회를 통한 사업 이해와 신청 지원</h3>
           <p>지원내용 설명과 질의응답을 통해 참여 준비를 구체화</p>
         </div>
       </div>
-      <div class="metric-row">
-        <div class="mbox"><strong>8월 6일</strong><span>일시</span></div>
-        <div class="mbox"><strong>12개 점포</strong><span>13명 참석</span></div>
-        <div class="mbox"><strong>3층 교육장</strong><span>진주시 상인회관</span></div>
-      </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>주요 안내내용</div>
+      <div class="st-body">
+        <div class="kpi-strip">
+          <div class="kitem"><strong>8월 6일</strong><span>일시</span></div>
+          <div class="kitem"><strong>12개 점포</strong><span>13명 참석</span></div>
+          <div class="kitem"><strong>3층 교육장</strong><span>진주시 상인회관</span></div>
+        </div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>주요 안내내용</div>
           <ul>
             <li>지원 유형과 신청 및 선정 절차</li>
             <li>필수서류 발급과 사업비 활용 사례</li>
           </ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>현장 홍보 연계</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>현장 홍보 연계</div>
           <ul>
             <li>설명회 이후 마음수산과 송도수산 방문</li>
             <li>참여 가능 점포에 사업내용 직접 안내</li>
           </ul>
         </div>
-      </div>
-      <div class="sub-note">사전 안내: 당시 신청점포 21개소 전체에 일정과 장소 전화 안내</div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide06_1.jpg" alt="사업설명회 현장 사진"><figcaption>사업설명회 현장 사진</figcaption></figure>
+        <div class="note-line">사전 안내: 당시 신청점포 21개소 전체에 일정과 장소 전화 안내</div>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide06_1.jpg" alt="사업설명회 현장 사진"><figcaption>사업설명회 현장 사진</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 04 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>04</span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">04</div>
+        <div class="st-title">
           <h3>상인연합회와 연계한 참여 확대</h3>
           <p>시장별 추천과 현장 협조를 통해 사업 참여 접점 확대</p>
         </div>
       </div>
-      <div class="metric-row two">
-        <div class="mbox"><strong>8월 7일</strong><span>진주시상인연합회 회장단 회의 참석</span></div>
-        <div class="mbox"><strong>총 7명 참석</strong><span>재단 1명, 상인회장 4명, 비즈 2명 참석</span></div>
-      </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>참여상인 발굴</div>
+      <div class="st-body">
+        <div class="kpi-strip two">
+          <div class="kitem"><strong>8월 7일</strong><span>진주시상인연합회 회장단 회의 참석</span></div>
+          <div class="kitem"><strong>총 7명 참석</strong><span>재단 1명, 상인회장 4명, 비즈 2명 참석</span></div>
+        </div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>참여상인 발굴</div>
           <ul>
             <li>시장별 참여 가능 상인 추천</li>
             <li>시장 내 사업 홍보 협조 요청</li>
           </ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>현장 실행을 위한 협의</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>현장 실행을 위한 협의</div>
           <ul>
             <li>방문교육과 상품 촬영 협조</li>
             <li>공동 운송장 출력과 택배 집하 논의</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide07_1.jpg" alt="상인연합회 회장단 회의 사진"><figcaption>상인연합회 회장단 회의 사진</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide07_1.jpg" alt="상인연합회 회장단 회의 사진"><figcaption>상인연합회 회장단 회의 사진</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 05 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>05</span><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">05</div>
+        <div class="st-title">
           <h3>참여점포 선정과 현장진단</h3>
           <p>신청과 평가를 거쳐 점포별 우선 지원 과제를 구체화</p>
-          <div class="src-note">자료: 사업운영 결과보고서 14~27쪽</div>
+          <div class="st-src">자료: 사업운영 결과보고서 14~27쪽</div>
         </div>
       </div>
-      <div class="metric-row two">
-        <div class="mbox"><strong>8월 25일 최종 선정</strong><span>최종 참여점포 확정</span></div>
-        <div class="mbox"><strong>8월 19~24일</strong><span>현장평가 진행</span></div>
-      </div>
-      <div class="sub-list">
-        <div class="sub-card">
+      <div class="st-body">
+        <div class="kpi-strip two">
+          <div class="kitem"><strong>8월 25일 최종 선정</strong><span>최종 참여점포 확정</span></div>
+          <div class="kitem"><strong>8월 19~24일</strong><span>현장평가 진행</span></div>
+        </div>
+        <div class="grp">
           <ul>
             <li>업종과 기존 온라인 채널 확인</li>
             <li>점주 요구와 주문 및 예약 방식 진단</li>
           </ul>
         </div>
-      </div>
-      <div class="sub-note">서류 검토와 현장평가 후 점포별 지원 방향 협의</div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide08_1.jpg" alt="점포 방문 및 현장진단 사진"><figcaption>점포 방문 및 현장진단 사진</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide08_2.jpg" alt="점포 방문 및 현장진단 사진"><figcaption>점포 방문 및 현장진단 사진</figcaption></figure>
+        <div class="note-line">서류 검토와 현장평가 후 점포별 지원 방향 협의</div>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide08_1.jpg" alt="점포 방문 및 현장진단 사진"><figcaption>점포 방문 및 현장진단 사진</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide08_2.jpg" alt="점포 방문 및 현장진단 사진"><figcaption>점포 방문 및 현장진단 사진</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 06 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>06</span><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">06</div>
+        <div class="st-title">
           <h3>점포별 과제를 해결하는 맞춤형 컨설팅</h3>
           <p>신청과 행정절차부터 예약, 광고, 촬영까지 실제 업무 중심 지원</p>
         </div>
       </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>온라인 판매 행정 · 송도수산</div>
+      <div class="st-body">
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>온라인 판매 행정 · 송도수산</div>
           <ul><li>통신판매업 신고 안내와 스토어 개설</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>예약상품과 결제 설정 · 신지연헤어트리, 화실라빠레뜨</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>예약상품과 결제 설정 · 신지연헤어트리, 화실라빠레뜨</div>
           <ul><li>시술과 수업에 맞는 예약 운영 지원</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>운영 실무교육</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6m11-11h-6M7 12H1"/></svg>운영 실무교육</div>
           <ul>
             <li>광고 설정과 콘텐츠 촬영 안내</li>
             <li>점주 요청에 따른 현장 보완</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide09_1.jpg" alt="송도수산 스토어 화면"><figcaption>송도수산 스토어 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide09_2.jpg" alt="시술 예약 화면"><figcaption>시술 예약 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide09_3.jpg" alt="수업 예약 화면"><figcaption>수업 예약 화면</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide09_1.jpg" alt="송도수산 스토어 화면"><figcaption>송도수산 스토어 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide09_2.jpg" alt="시술 예약 화면"><figcaption>시술 예약 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide09_3.jpg" alt="수업 예약 화면"><figcaption>수업 예약 화면</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 07 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>07</span><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">07</div>
+        <div class="st-title">
           <h3>식품안심업소 신청과 위생관리 현장교육</h3>
           <p>자료 제작·인쇄·전달과 점포 방문 컨설팅을 함께 추진</p>
         </div>
       </div>
-      <div class="metric-row two">
-        <div class="mbox"><strong>2개소</strong><span>더커피베이커리, 서바식당</span></div>
-        <div class="mbox"><strong>위생관리 자료 3종 제공</strong><span>매장관리 체크리스트 · 세척소독 매뉴얼 · 위생교육훈련일지</span></div>
-      </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>현장평가 신청 지원</div>
+      <div class="st-body">
+        <div class="kpi-strip two">
+          <div class="kitem"><strong>2개소</strong><span>더커피베이커리, 서바식당</span></div>
+          <div class="kitem"><strong>위생관리 자료 3종 제공</strong><span>매장관리 체크리스트 · 세척소독 매뉴얼 · 위생교육훈련일지</span></div>
+        </div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>현장평가 신청 지원</div>
           <ul>
             <li>신청 절차 안내와 평가 준비 교육</li>
             <li>점포 방문을 통한 관련 컨설팅</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide10_1.jpg" alt="매장관리 체크리스트"><figcaption>매장관리 체크리스트</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide10_2.jpg" alt="세척소독 매뉴얼"><figcaption>세척소독 매뉴얼</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide10_3.jpg" alt="위생교육훈련일지"><figcaption>위생교육훈련일지</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide10_4.jpg" alt="현장 방문교육 및 컨설팅"><figcaption>현장 방문교육 및 컨설팅</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide10_5.jpg" alt="현장 방문교육 및 컨설팅"><figcaption>현장 방문교육 및 컨설팅</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide10_6.jpg" alt="현장 방문교육 및 컨설팅"><figcaption>현장 방문교육 및 컨설팅</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide10_1.jpg" alt="매장관리 체크리스트"><figcaption>매장관리 체크리스트</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide10_2.jpg" alt="세척소독 매뉴얼"><figcaption>세척소독 매뉴얼</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide10_3.jpg" alt="위생교육훈련일지"><figcaption>위생교육훈련일지</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide10_4.jpg" alt="현장 방문교육 및 컨설팅"><figcaption>현장 방문교육 및 컨설팅</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide10_5.jpg" alt="현장 방문교육 및 컨설팅"><figcaption>현장 방문교육 및 컨설팅</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide10_6.jpg" alt="현장 방문교육 및 컨설팅"><figcaption>현장 방문교육 및 컨설팅</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 08 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>08</span><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">08</div>
+        <div class="st-title">
           <h3>온라인 판매와 예약 기반 구축</h3>
           <p>상품 판매형, 예약 서비스형, 매장 방문형에 맞는 채널 적용</p>
         </div>
       </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>상품 판매형</div>
+      <div class="st-body">
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>상품 판매형</div>
           <ul>
             <li>공영홈쇼핑 4개소, 스마트스토어 2개소</li>
             <li>논개수산, 마음수산, 송도수산, 달노아프룻, 진주명품축산</li>
           </ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>예약 서비스형</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>예약 서비스형</div>
           <ul>
             <li>신지연헤어트리, 화실라빠레뜨</li>
             <li>시술 및 수업별 예약과 결제</li>
           </ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>매장 방문형</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>매장 방문형</div>
           <ul>
             <li>플레이스 기본정보와 메뉴 개선</li>
             <li>고객의 검색과 방문 경로 정비</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide11_1.jpg" alt="공영홈쇼핑 상품 화면"><figcaption>공영홈쇼핑 상품 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide11_2.jpg" alt="공영홈쇼핑 상품 화면"><figcaption>공영홈쇼핑 상품 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide11_3.jpg" alt="스마트스토어 상품 화면"><figcaption>스마트스토어 상품 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide11_4.jpg" alt="스마트스토어 상품 화면"><figcaption>스마트스토어 상품 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide11_5.jpg" alt="플레이스 예약 화면"><figcaption>플레이스 예약 화면</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide11_1.jpg" alt="공영홈쇼핑 상품 화면"><figcaption>공영홈쇼핑 상품 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide11_2.jpg" alt="공영홈쇼핑 상품 화면"><figcaption>공영홈쇼핑 상품 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide11_3.jpg" alt="스마트스토어 상품 화면"><figcaption>스마트스토어 상품 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide11_4.jpg" alt="스마트스토어 상품 화면"><figcaption>스마트스토어 상품 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide11_5.jpg" alt="플레이스 예약 화면"><figcaption>플레이스 예약 화면</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 09 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>09</span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">09</div>
+        <div class="st-title">
           <h3>상품과 매장을 전달하는 콘텐츠 개선</h3>
           <p>상세페이지와 썸네일, 메뉴판, 가격표, 카드뉴스 제작 및 사진 개선</p>
         </div>
       </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>진주명품축산</div>
+      <div class="st-body">
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>진주명품축산</div>
           <ul><li>상품사진 14종 개선 · 축산물 상세페이지와 썸네일 제작</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>경대반점</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>경대반점</div>
           <ul><li>메뉴사진 23종 개선 · 배달의민족 주문 화면 재등록</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>신비꼬마김밥 · 신지연헤어트리</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>신비꼬마김밥 · 신지연헤어트리</div>
           <ul>
             <li>신비꼬마김밥: 메뉴판과 음식사진 개선 · 플레이스 정보 등록</li>
             <li>신지연헤어트리: AI 활용 이미지 제작</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide12_1.jpg" alt="상품사진 및 상세페이지"><figcaption>상품사진 및 상세페이지</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide12_2.jpg" alt="상품사진 및 상세페이지"><figcaption>상품사진 및 상세페이지</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide12_3.jpg" alt="메뉴사진 개선 전후"><figcaption>메뉴사진 개선 전후</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide12_4.jpg" alt="메뉴사진 개선 전후"><figcaption>메뉴사진 개선 전후</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide12_5.jpg" alt="메뉴판 및 가격표"><figcaption>메뉴판 및 가격표</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide12_6.jpg" alt="메뉴판 및 가격표"><figcaption>메뉴판 및 가격표</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide12_7.jpg" alt="AI 활용 이미지"><figcaption>AI 활용 이미지</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide12_8.jpg" alt="AI 활용 이미지"><figcaption>AI 활용 이미지</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide12_1.jpg" alt="상품사진 및 상세페이지"><figcaption>상품사진 및 상세페이지</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide12_2.jpg" alt="상품사진 및 상세페이지"><figcaption>상품사진 및 상세페이지</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide12_3.jpg" alt="메뉴사진 개선 전후"><figcaption>메뉴사진 개선 전후</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide12_4.jpg" alt="메뉴사진 개선 전후"><figcaption>메뉴사진 개선 전후</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide12_5.jpg" alt="메뉴판 및 가격표"><figcaption>메뉴판 및 가격표</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide12_6.jpg" alt="메뉴판 및 가격표"><figcaption>메뉴판 및 가격표</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide12_7.jpg" alt="AI 활용 이미지"><figcaption>AI 활용 이미지</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide12_8.jpg" alt="AI 활용 이미지"><figcaption>AI 활용 이미지</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 10 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>10</span><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">10</div>
+        <div class="st-title">
           <h3>릴스 제작과 점주 대상 촬영 실무교육</h3>
           <p>촬영 구성안부터 게시와 광고 활용까지 연결</p>
         </div>
       </div>
-      <div class="metric-row two">
-        <div class="mbox"><strong>4개소 제작 및 활용</strong><span>더커피베이커리, 서바식당, 진주바지락, 인생숯불구이</span></div>
-        <div class="mbox"><strong>2개소 현장 촬영 교육</strong><span>더커피베이커리, 서바식당</span></div>
-      </div>
-      <div class="sub-list">
-        <div class="sub-card">
+      <div class="st-body">
+        <div class="kpi-strip two">
+          <div class="kitem"><strong>4개소 제작 및 활용</strong><span>더커피베이커리, 서바식당, 진주바지락, 인생숯불구이</span></div>
+          <div class="kitem"><strong>2개소 현장 촬영 교육</strong><span>더커피베이커리, 서바식당</span></div>
+        </div>
+        <div class="grp">
           <ul>
             <li>촬영 장면과 자막 구성안 제공 · 현장 촬영 실습과 SNS 게시 연계</li>
             <li>상품과 매장의 특성을 담은 짧은 영상 제작</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide13_1.jpg" alt="릴스 썸네일"><figcaption>릴스 썸네일</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide13_2.jpg" alt="게시 및 광고 화면"><figcaption>게시 및 광고 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide13_3.jpg" alt="점주 대상 촬영 교육"><figcaption>점주 대상 촬영 교육</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide13_1.jpg" alt="릴스 썸네일"><figcaption>릴스 썸네일</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide13_2.jpg" alt="게시 및 광고 화면"><figcaption>게시 및 광고 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide13_3.jpg" alt="점주 대상 촬영 교육"><figcaption>점주 대상 촬영 교육</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 11 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>11</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">11</div>
+        <div class="st-title">
           <h3>검색광고와 지역홍보를 통한 고객 접점 확대</h3>
           <p>플레이스, 파워링크, 쇼핑검색, 당근, 인스타그램 광고와 언론 홍보</p>
         </div>
       </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>검색 노출 중심 지원</div>
+      <div class="st-body">
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>검색 노출 중심 지원</div>
           <ul><li>세로회, 삼삼장, 카페앤북스24시, 진주누룽지삼계탕, 청춘어람</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>기존 SNS 활용</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>기존 SNS 활용</div>
           <ul><li>정담아, 티디에이 · 게시물 광고와 광고비 지원</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>지역 카페와 SNS 홍보 · 언론 기사</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2z"/></svg>지역 카페와 SNS 홍보 · 언론 기사</div>
           <ul>
             <li>더좋은환경, 화실라빠레뜨, 논개수산, 마음수산 · 카드뉴스와 지역 게시물 연계</li>
             <li>언론 기사 송출 현황: 신지연헤어트리 및 신비꼬마김밥 기사 캡처</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide14_1.jpg" alt="신지연헤어트리 기사 캡처"><figcaption>언론 기사 송출 현황</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide14_2.jpg" alt="신비꼬마김밥 기사 캡처"><figcaption>언론 기사 송출 현황</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide14_1.jpg" alt="신지연헤어트리 기사 캡처"><figcaption>언론 기사 송출 현황</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide14_2.jpg" alt="신비꼬마김밥 기사 캡처"><figcaption>언론 기사 송출 현황</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 12 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>12</span><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">12</div>
+        <div class="st-title">
           <h3>주문 이후까지 연결한 배달과 택배 지원</h3>
           <p>점포별 판매 방식에 맞춘 계약 절차, 이용료 및 배송비 지원</p>
-          <div class="src-note">자료: 업체별 지원현황 27개소, 사업운영 결과보고서</div>
+          <div class="st-src">자료: 업체별 지원현황 27개소, 사업운영 결과보고서</div>
         </div>
       </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>배달대행 6개소</div>
+      <div class="st-body">
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>배달대행 6개소</div>
           <ul>
             <li>바로고 계약 또는 퀵비 지원: 통큰솥뚜껑닭볶음탕, 순자상회, 진주바지락, 마음수산, 진주명품축산</li>
             <li>슈퍼히어로 퀵비 지원: 경대반점</li>
           </ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>택배 지원 5개소</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>택배 지원 5개소</div>
           <ul>
             <li>논개수산, 영덕축산, 세진이네과일, 진주과일바구니배달과일천국, 부림청과</li>
             <li>우체국과 롯데 등 택배비 지원</li>
           </ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide15_1.jpg" alt="택배 발송 및 배송 지원 자료"><figcaption>택배 발송 및 배송 지원 자료</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide15_1.jpg" alt="택배 발송 및 배송 지원 자료"><figcaption>택배 발송 및 배송 지원 자료</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 13 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>13</span><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">13</div>
+        <div class="st-title">
           <h3>점포 상황 변화에 대응한 지속 운영 지원</h3>
           <p>신규 설정 이후에도 현장 요구에 따라 정보를 수정하고 보완</p>
         </div>
       </div>
-      <div class="sub-list">
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/></svg>상호와 업종 변경 대응</div>
+      <div class="st-body">
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>상호와 업종 변경 대응</div>
           <ul><li>정열떡볶이앤정열포차에서 진주바지락으로 전환 · 플레이스, 메뉴사진, 릴스, 광고 정비</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/></svg>화실라빠레뜨</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/></svg>화실라빠레뜨</div>
           <ul><li>수업별 예약상품 추가와 개선 · 상담 및 일정 변경 방식 정리</li></ul>
         </div>
-        <div class="sub-card">
-          <div class="sub-card-head"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>신비꼬마김밥</div>
+        <div class="grp">
+          <div class="grp-hd"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>신비꼬마김밥</div>
           <ul><li>퀵비 무료 안내 이미지 제작 · 플레이스 소식과 메뉴정보 보완</li></ul>
         </div>
-      </div>
-      <div class="photo-row">
-        <figure class="photo-fig"><img src="assets/s1214/slide16_1.jpg" alt="개선 전 화면"><figcaption>개선 전 화면</figcaption></figure>
-        <figure class="photo-fig"><img src="assets/s1214/slide16_2.jpg" alt="개선 후 화면"><figcaption>개선 후 화면</figcaption></figure>
+        <div class="photo-row">
+          <figure class="photo-fig"><img src="assets/s1214/slide16_1.jpg" alt="개선 전 화면"><figcaption>개선 전 화면</figcaption></figure>
+          <figure class="photo-fig"><img src="assets/s1214/slide16_2.jpg" alt="개선 후 화면"><figcaption>개선 후 화면</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <!-- 14 -->
     <div class="stage">
-      <div class="stage-top">
-        <div class="stage-badge"><span>14</span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <div class="stage-titles">
+      <div class="st-hd">
+        <div class="st-num">14</div>
+        <div class="st-title">
           <h3>주요 지원내용 종합과 성과공유</h3>
           <p>27개 점포의 과제에 맞춰 교육부터 실행과 운영 보완까지 지원</p>
         </div>
       </div>
-      <div class="sub-note">점포별 지원 전후 변화와 운영 경험을 참여점포 사례 발표로 공유</div>
+      <div class="st-body">
+        <div class="note-line">점포별 지원 전후 변화와 운영 경험을 참여점포 사례 발표로 공유</div>
+      </div>
     </div>
   </section>
 
   <!-- 우수사례 발표 -->
   <section id="cases">
-    <div class="sec-head">
-      <div class="sec-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-      <div><h2>우수사례 발표</h2><p>사진을 누르면 크게 볼 수 있습니다</p></div>
+    <div class="sec-hd">
+      <h2>우수사례 발표</h2>
+      <p>이미지를 누르면 크게 볼 수 있습니다</p>
     </div>
-    <div class="case-card">
+    <div class="case-block">
       <img src="assets/s1214/slide19_1.jpg" alt="신비꼬마김밥 - 새벽 5시, 새로운 희망을 말다">
-      <img class="case-board" src="assets/s1214/slide20_1.jpg" alt="신비꼬마김밥 지원내용">
-      <div class="case-cap"><strong>신비꼬마김밥</strong><span>발표자 손희숙 대표</span></div>
+      <img src="assets/s1214/slide20_1.jpg" alt="신비꼬마김밥 지원내용">
+      <div class="case-meta"><strong>신비꼬마김밥</strong><span>발표자 손희숙 대표</span></div>
     </div>
-    <div class="case-card">
+    <div class="case-block">
       <img src="assets/s1214/slide21_1.jpg" alt="신지연헤어트리 - 전화 한 통에 담긴 마음까지, 놓치고 싶지 않았습니다">
-      <img class="case-board" src="assets/s1214/slide22_1.jpg" alt="신지연헤어트리 지원내용">
-      <div class="case-cap"><strong>신지연헤어트리</strong><span>발표자 신지연 원장</span></div>
+      <img src="assets/s1214/slide22_1.jpg" alt="신지연헤어트리 지원내용">
+      <div class="case-meta"><strong>신지연헤어트리</strong><span>발표자 신지연 원장</span></div>
     </div>
   </section>
 
   <!-- 기념촬영 · 만찬 및 상생 교류 · 참석자 참여 이벤트 -->
   <section id="closing">
-    <div class="sec-head">
-      <div class="sec-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-      <div><h2>기념촬영 · 만찬 및 상생 교류 · 참여 이벤트</h2></div>
+    <div class="sec-hd">
+      <h2>기념촬영 · 만찬 및 상생 교류 · 참여 이벤트</h2>
     </div>
-    <div class="closing-grid">
-      <div class="closing-card"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><strong>기념촬영</strong></div>
-      <div class="closing-card"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong>만찬 및 상생 교류</strong></div>
-      <div class="closing-card"><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg><strong>참석자 참여 이벤트</strong></div>
+    <div class="closing-list">
+      <div class="closing-row"><svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>기념촬영</span></div>
+      <div class="closing-row"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>만찬 및 상생 교류</span></div>
+      <div class="closing-row"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg><span>참석자 참여 이벤트</span></div>
     </div>
 
-    <div class="event-box">
+    <div class="event-form">
       <input class="inp" id="guestName" type="text" placeholder="점포명 또는 성함" maxlength="24">
       <input class="inp" id="guestMsg" type="text" placeholder="소감이나 응원 메시지" maxlength="80">
       <button class="btn-primary" id="submitBtn">메시지 남기기</button>
@@ -833,7 +770,7 @@
 (function(){
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
-  document.querySelectorAll('.photo-fig img, .case-card img').forEach(function(im){
+  document.querySelectorAll('.photo-fig img, .case-block img').forEach(function(im){
     im.addEventListener('click', function(){
       lbImg.src = im.src;
       lb.classList.add('open');
