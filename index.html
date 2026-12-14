@@ -36,46 +36,18 @@
     letter-spacing: -0.02em;
     word-break: keep-all;
     overflow-wrap: break-word;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
   .wrap {
     position: relative; z-index: 1;
     max-width: 540px; margin: 0 auto;
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
-    background: transparent;
-  }
-
-  /* Silky Borderless Ambient Light Washes (Zero Dashed/Hard Rings, Soft Parallax Depth) */
-  .ambient-bg {
-    position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 540px;
-    pointer-events: none; z-index: 0; overflow: hidden;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 52%, #FFFFFF 100%);
-  }
-  .amb-orb {
-    position: absolute; border-radius: 50%;
-    will-change: transform;
-  }
-  .amb-orb.o1 {
-    width: 420px; height: 420px; top: -40px; right: -150px;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.095) 0%, rgba(165, 180, 252, 0.04) 46%, transparent 72%);
-  }
-  .amb-orb.o2 {
-    width: 460px; height: 460px; top: 32%; left: -170px;
-    background: radial-gradient(circle, rgba(20, 184, 166, 0.07) 0%, rgba(153, 246, 228, 0.03) 48%, transparent 72%);
-  }
-  .amb-orb.o3 {
-    width: 400px; height: 400px; bottom: -20px; right: -140px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.075) 0%, rgba(196, 181, 253, 0.03) 48%, transparent 72%);
-  }
-  .amb-orb.o4 {
-    width: 340px; height: 340px; top: 68%; left: -120px;
-    background: radial-gradient(circle, rgba(148, 163, 184, 0.085) 0%, rgba(203, 213, 225, 0.03) 48%, transparent 72%);
-  }
-  @keyframes ambPulse {
-    0% { transform: scale(0.92); opacity: 0.45; }
-    100% { transform: scale(1.16); opacity: 0.95; }
+    overflow-x: clip;
+    background:
+      radial-gradient(circle 420px at 95% 4%, rgba(99, 102, 241, 0.065) 0%, transparent 72%),
+      radial-gradient(circle 460px at 0% 34%, rgba(20, 184, 166, 0.05) 0%, transparent 72%),
+      radial-gradient(circle 400px at 100% 68%, rgba(139, 92, 246, 0.055) 0%, transparent 72%),
+      linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 52%, #FFFFFF 100%);
   }
 
   /* Masthead */
@@ -326,18 +298,18 @@
     margin-top: 7px; font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: -0.02em;
   }
 
-  /* Scroll Reveal Rhythm + Editorial Typography Motion */
+  /* Scroll Reveal Rhythm + GPU-Only Typography Motion (Zero letter-spacing reflow) */
   .reveal {
-    opacity: 0; transform: translate3d(0, 16px, 0);
-    transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
+    opacity: 0; transform: translate3d(0, 14px, 0);
+    transition: opacity .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1);
   }
   .reveal.in { opacity: 1; transform: none; }
   .reveal .chap-head h2, .reveal .art-head h3 {
-    opacity: 0; transform: translate3d(0, 14px, 0); letter-spacing: 0.01em;
-    transition: opacity .55s .06s cubic-bezier(.16,1,.3,1), transform .55s .06s cubic-bezier(.16,1,.3,1), letter-spacing .65s .06s cubic-bezier(.16,1,.3,1);
+    opacity: 0; transform: translate3d(0, 12px, 0);
+    transition: opacity .5s .05s cubic-bezier(.16,1,.3,1), transform .5s .05s cubic-bezier(.16,1,.3,1);
   }
   .reveal.in .chap-head h2, .reveal.in .art-head h3 {
-    opacity: 1; transform: none; letter-spacing: -0.035em;
+    opacity: 1; transform: none;
   }
   .reveal .art-lead, .reveal .chap-head p {
     opacity: 0; transform: translate3d(0, 10px, 0);
@@ -569,12 +541,6 @@
 </style>
 </head>
 <body>
-<div class="ambient-bg" aria-hidden="true">
-  <div class="amb-orb o1" id="ambO1"></div>
-  <div class="amb-orb o2" id="ambO2"></div>
-  <div class="amb-orb o3" id="ambO3"></div>
-  <div class="amb-orb o4" id="ambO4"></div>
-</div>
 <div class="wrap">
   <header class="hero" id="heroStage">
     <div class="hero-bg" id="heroBg"></div>
@@ -1203,12 +1169,15 @@
       ctx.translate(x, y);
       ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
 
-      ctx.shadowColor = 'rgba(25, 181, 254, 0.85)';
-      ctx.shadowBlur = 10 * wdpr;
-
       var r = item.r;
-      ctx.fillStyle = 'rgba(6, 25, 54, 0.84)';
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.88)';
+      // Lightweight GPU glow halo (replaces expensive CPU shadowBlur)
+      ctx.fillStyle = 'rgba(25, 181, 254, 0.22)';
+      ctx.beginPath();
+      ctx.arc(0, 0, r + 4 * wdpr, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(6, 25, 54, 0.88)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.92)';
       ctx.lineWidth = 1.3 * wdpr;
 
       ctx.beginPath();
@@ -1216,7 +1185,6 @@
       ctx.fill();
       ctx.stroke();
 
-      ctx.shadowBlur = 0;
       ctx.fillStyle = '#38BDF8';
       ctx.strokeStyle = '#38BDF8';
       ctx.lineWidth = 1.4 * wdpr;
@@ -1267,10 +1235,17 @@
     }
 
     var waveTime = 0;
-    function animateWaves(){
+    var lastWaveTs = 0;
+    function animateWaves(ts){
+      if (ts && lastWaveTs && (ts - lastWaveTs < 30)) {
+        if (waveRunning) waveRafId = requestAnimationFrame(animateWaves);
+        else waveRafId = 0;
+        return;
+      }
+      lastWaveTs = ts || 0;
       var w = waveCv.width, h = waveCv.height;
       wctx.clearRect(0, 0, w, h);
-      waveTime += 0.024;
+      waveTime += 0.042;
 
       // Tablet screen exact center
       var ox = w * 0.45, oy = h * 0.72;
@@ -1286,26 +1261,21 @@
       wctx.ellipse(ox, oy - 20 * wdpr, w * 0.46, h * 0.48, 0, 0, Math.PI * 2);
       wctx.fill();
 
-      // 2. Electronic concentric ripple waves (전자 물결)
+      // 2. Electronic concentric ripple waves (zero shadowBlur for WebView smoothness)
       for (var k = 0; k < ripples.length; k++) {
         var rip = ripples[k];
-        rip.r += rip.v * wdpr;
+        rip.r += rip.v * wdpr * 1.4;
         rip.a = Math.max(0, 0.85 * (1 - (rip.r / (92 * wdpr))));
         if (rip.r > 92 * wdpr) {
           rip.r = 6 * wdpr;
           rip.a = 0.85;
         }
 
-        wctx.save();
         wctx.strokeStyle = 'rgba(56, 189, 248, ' + rip.a.toFixed(2) + ')';
-        wctx.lineWidth = 1.1 * wdpr;
-        wctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
-        wctx.shadowBlur = 6 * wdpr;
+        wctx.lineWidth = 1.4 * wdpr;
         wctx.beginPath();
-        // 3D angled elliptical wave matching tablet angle
         wctx.ellipse(ox, oy - rip.r * 0.42, rip.r * 1.45, rip.r * 0.42, 0, 0, Math.PI * 2);
         wctx.stroke();
-        wctx.restore();
       }
 
       // 3. Floating pure icons rising ONLY on tablet flanks, never touching woman's face
