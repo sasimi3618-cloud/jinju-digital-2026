@@ -78,7 +78,7 @@
     transform: translate3d(0, 0, 0);
   }
   .hero-tablet-glow {
-    position: absolute; left: 8%; bottom: 24%; width: 84%; height: 28%;
+    position: absolute; left: 0; bottom: 22%; width: 100%; height: 38%;
     pointer-events: none; z-index: 1;
     transform: translate3d(0, 0, 0);
   }
@@ -1257,18 +1257,21 @@
       waveTime += 0.042;
 
       // Tablet screen exact center
-      var ox = w * 0.45, oy = h * 0.72;
+      var ox = w * 0.46, oy = h * 0.78;
 
-      // 1. Draw glowing blue conical background illumination
-      var radGrd = wctx.createRadialGradient(ox, oy, 6 * wdpr, ox, oy - 30 * wdpr, w * 0.52);
-      radGrd.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
-      radGrd.addColorStop(0.35, 'rgba(14, 165, 233, 0.18)');
-      radGrd.addColorStop(0.75, 'rgba(2, 132, 199, 0.05)');
+      // 1. Soft bottom-up radial illumination (zero hard ellipse edge; completely fades out before upper region)
+      wctx.save();
+      wctx.translate(ox, oy);
+      wctx.scale(1.45, 0.72);
+      var glowR = h * 0.78;
+      var radGrd = wctx.createRadialGradient(0, 0, 4 * wdpr, 0, 0, glowR);
+      radGrd.addColorStop(0, 'rgba(56, 189, 248, 0.36)');
+      radGrd.addColorStop(0.28, 'rgba(14, 165, 233, 0.20)');
+      radGrd.addColorStop(0.62, 'rgba(2, 132, 199, 0.05)');
       radGrd.addColorStop(1, 'rgba(2, 132, 199, 0)');
       wctx.fillStyle = radGrd;
-      wctx.beginPath();
-      wctx.ellipse(ox, oy - 20 * wdpr, w * 0.46, h * 0.48, 0, 0, Math.PI * 2);
-      wctx.fill();
+      wctx.fillRect(-glowR, -glowR, glowR * 2, glowR * 2);
+      wctx.restore();
 
       // 2. Electronic concentric ripple waves (zero shadowBlur for WebView smoothness)
       for (var k = 0; k < ripples.length; k++) {
@@ -1283,32 +1286,39 @@
         wctx.strokeStyle = 'rgba(56, 189, 248, ' + rip.a.toFixed(2) + ')';
         wctx.lineWidth = 1.4 * wdpr;
         wctx.beginPath();
-        wctx.ellipse(ox, oy - rip.r * 0.42, rip.r * 1.45, rip.r * 0.42, 0, 0, Math.PI * 2);
+        wctx.ellipse(ox, oy - rip.r * 0.34, rip.r * 1.45, rip.r * 0.40, 0, 0, Math.PI * 2);
         wctx.stroke();
       }
 
-      // 3. Floating pure icons rising ONLY on tablet flanks, never touching woman's face
+      // 3. Floating pure icons rising ONLY on tablet flanks, never clipped by canvas edges
+      var padX = 26 * wdpr;
       for (var j = 0; j < floatingItems.length; j++) {
         var it = floatingItems[j];
-        it.yRel -= it.vy;
+        it.yRel -= it.vy * 0.85;
         it.phase += 0.024;
-        it.baseX += it.vx;
+        it.baseX += it.vx * 0.8;
 
-        if (it.yRel < 0.22) {
-          it.yRel = 0.72;
+        if (it.yRel < 0.26) {
+          it.yRel = 0.78;
           var isL = (j % 2 === 0);
-          it.baseX = isL ? (0.30 + Math.random() * 0.08) : (0.56 + Math.random() * 0.08);
+          it.baseX = isL ? (0.31 + Math.random() * 0.08) : (0.57 + Math.random() * 0.08);
           it.type = iconPool[(j + Math.floor(Math.random() * iconPool.length)) % iconPool.length];
         }
 
-        var currentX = (it.baseX + Math.sin(it.phase) * 0.025) * w;
+        var rawX = (it.baseX + Math.sin(it.phase) * 0.02) * w;
+        var currentX = Math.max(padX, Math.min(w - padX, rawX));
         var currentY = it.yRel * h;
 
         var curAlpha = 1;
-        if (it.yRel > 0.60) {
-          curAlpha = (0.72 - it.yRel) / 0.12;
+        if (it.yRel > 0.66) {
+          curAlpha = (0.78 - it.yRel) / 0.12;
         } else if (it.yRel < 0.42) {
-          curAlpha = (it.yRel - 0.22) / 0.20;
+          curAlpha = (it.yRel - 0.26) / 0.16;
+        }
+        // Fade out gently near horizontal edges too
+        var edgeDist = Math.min(currentX - padX, (w - padX) - currentX);
+        if (edgeDist < 20 * wdpr) {
+          curAlpha *= Math.max(0.2, edgeDist / (20 * wdpr));
         }
 
         drawPureIcon(wctx, currentX, currentY, it, curAlpha);
